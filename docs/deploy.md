@@ -54,7 +54,7 @@
 網域定了以後：
 
 1. 確認網域在同一個 Cloudflare 帳號裡，而且是 active 的 zone。
-2. 到這個網域的 **DNS**，看要用的主機名稱（例如 `miskawu.com` 或 `portfolio.miskawu.com`）有沒有 CNAME 記錄；有的話先刪掉，Custom Domain 不能建在已有 CNAME 的名稱上。`arcade-next.miskawu.com` 是 realtime-arcade 在用的，不要動。
+2. 到這個網域的 **DNS**，看要用的主機名稱（例如 `miskawu.com` 或 `portfolio.miskawu.com`）有沒有 CNAME 記錄；有的話先刪掉，Custom Domain 不能建在已有 CNAME 的名稱上。`arcade.miskawu.com`（正式站）與 `arcade-next.miskawu.com`（預備站）是 realtime-arcade 在用的，不要動。
 3. **Workers & Pages** → `portfolio` → **Settings** → **Domains & Routes** → **Add** → **Custom Domain**。
 4. 輸入主機名稱，選 **Add Custom Domain**。DNS 記錄和憑證由 Cloudflare 自動建立。
 5. 打開 `https://<網域>/`，確認看得到網站。

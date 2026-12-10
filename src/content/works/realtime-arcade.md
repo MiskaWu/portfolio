@@ -134,7 +134,7 @@ claims:
       - label: AI 開發流程
         href: https://github.com/MiskaWu/realtime-arcade/blob/main/docs/ai-workflow.md
     status: partial
-    missing: 觀點文目前只有大綱（進行中）。
+    missing: 觀點文已有草稿，還要我改寫。
 breakIt:
   intro: 給想深挖的工程師。三款都在正式站，不用登入。
   steps:

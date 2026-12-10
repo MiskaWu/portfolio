@@ -1,0 +1,116 @@
+# 只做檢查、不部署：部署由 Cloudflare Workers Builds 在 push 到 main 時自己做（見 docs/deploy.md）。
+# 這裡的結果不會擋住上線，也不需要任何 secret。
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: 建置與站內檢查
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read # 只需要讀 repo
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # 依 package.json 的 packageManager（pnpm）與 devEngines.runtime（Node）安裝，再跑 pnpm install --frozen-lockfile。
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          require-lockfile: true
+          cache: true
+
+      - name: 建置（含 astro check 的型別與內容 schema 驗證）
+        run: pnpm run build
+
+      - name: 畫面上沒有 TBD、realtime-arcade 有「純積分、非真錢」聲明
+        run: pnpm run check:dist
+
+      - name: 站內連結與錨點
+        run: pnpm run check:links --internal-only
+
+      - name: 保存 dist 給外部連結與 Lighthouse 用
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 3
+
+      # 會另外建置兩次，所以放在保存 dist 之後。
+      - name: 驗收：新增作品檔會自動出現、刪除後消失
+        run: pnpm run test:add-work
+
+  external-links:
+    name: 外部連結
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read # 只需要讀 repo
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          require-lockfile: true
+          cache: true
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+
+      - name: 外部連結（HEAD 不通改 GET，逾時 15 秒、重試 2 次）
+        run: pnpm run check:links
+
+  lighthouse:
+    name: Lighthouse（手機）
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read # 只需要讀 repo
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          require-lockfile: true
+          cache: true
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+
+      - name: Lighthouse CI（每頁 3 次，Performance ≥ 0.9、Accessibility ≥ 0.95）
+        run: pnpm run lhci
+
+      # 報告只存成這次執行的 artifact，不上傳到公開的 temporary-public-storage。
+      - name: 保存 Lighthouse 報告
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lighthouse-report
+          path: .lighthouseci/
+          # .lighthouseci 是點開頭的資料夾，預設會被當成隱藏檔略過。內容只有本站頁面的量測結果。
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,5 +1,11 @@
 ---
-// 空殼（階段 0）。介面見 src/components/README.md，由 Session D 實作。
+// 封面圖。有圖就畫圖；沒給路徑或 public/ 裡沒有這個檔，畫設計稿的佔位框（raised 底、faint 小字、置中）。
+// aspect="video"（預設）：16:9，寬度跟著父元素。
+// aspect="fill"：撐滿父元素（主打卡左欄）。父元素要有高度，例如設計稿左欄的 flex: 1 1 460px + min-height 340；
+//   圖片用絕對定位鋪滿、object-fit: cover，不會反過來把父元素撐高。
+// 佔位框只是「這裡之後會有圖」的視覺提示，沒有圖可描述，所以對螢幕閱讀器隱藏（aria-hidden）。
+import { existingAsset } from '../../lib/assets';
+
 interface Props {
   /** 站內圖片路徑；沒給或檔案不存在時畫佔位框。 */
   src?: string;
@@ -11,9 +17,46 @@ interface Props {
   class?: string;
 }
 
-const { placeholder, class: className } = Astro.props;
+const { src, alt, placeholder, aspect = 'video', class: className } = Astro.props;
+const image = existingAsset(src);
+const fill = aspect === 'fill';
+// 寬高屬性只用來告訴瀏覽器比例（16:9），實際大小由 CSS 決定，圖片載入前就先佔好位置。
+const ratio = { width: 1600, height: 900 };
 ---
 
-<div data-shell class:list={['flex aspect-video items-center justify-center bg-raised text-small text-faint', className]}>
-  {placeholder}
-</div>
+{
+  image ? (
+    fill ? (
+      <div class:list={['relative size-full overflow-hidden bg-raised', className]}>
+        <img
+          src={image}
+          alt={alt}
+          {...ratio}
+          loading="lazy"
+          decoding="async"
+          class="absolute inset-0 size-full object-cover"
+        />
+      </div>
+    ) : (
+      <img
+        src={image}
+        alt={alt}
+        {...ratio}
+        loading="lazy"
+        decoding="async"
+        class:list={['block aspect-video h-auto w-full bg-raised object-cover', className]}
+      />
+    )
+  ) : (
+    <div
+      aria-hidden="true"
+      class:list={[
+        'flex items-center justify-center bg-raised p-4 text-center text-small text-faint',
+        fill ? 'size-full' : 'aspect-video w-full',
+        className,
+      ]}
+    >
+      {placeholder}
+    </div>
+  )
+}

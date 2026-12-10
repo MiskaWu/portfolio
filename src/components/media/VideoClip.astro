@@ -1,5 +1,14 @@
 ---
-// 空殼（階段 0）。介面見 src/components/README.md，由 Session D 實作。
+// 靜音、循環、自動播放的短片（brief 第 7 節的 video 屬性照抄）。
+// 省流量（navigator.connection.saveData）或系統設了「減少動態」時不自動播放、只顯示 poster。
+// 影片檔不存在時交給 Cover：有 poster 畫 poster，沒有就畫佔位框。
+//
+// 全站唯一的 JS 是下面 GATE 這一小段，每支影片後面放同一段、只管自己的外框（不依賴 id），
+// 所以頁面上有幾支影片都共用同一套邏輯。它另外打開右上角的「暫停／播放」鈕（遊戲畫面的 HUD 多在下方，放上面才不會被看成遊戲介面）：
+// 會循環超過 5 秒的自動播放內容要能暫停（WCAG 2.2.2）。沒有 JS 時按鈕維持 hidden，影片照常自動播放。
+import { existingAsset } from '../../lib/assets';
+import Cover from './Cover.astro';
+
 interface Props {
   /** 站內影片路徑，例如 /media/hd2d-highlight-15s.mp4 */
   src: string;
@@ -10,7 +19,49 @@ interface Props {
   class?: string;
 }
 
-const { label, class: className } = Astro.props;
+const { src, poster, label, class: className } = Astro.props;
+const video = existingAsset(src);
+const posterSrc = existingAsset(poster);
+
+// 在 <video> 剛解析完、還沒載到能播的資料前就執行。只拿掉 autoplay 不夠：Chrome 已經開始的下載會一路載完整支，
+// 所以改 preload="none" 後要再 load()，中止進行中的下載、照新設定重來（實測慢速網路 26 秒：不 load() 載完 3.8 MB）。
+const GATE = [
+  '(function(w){',
+  'var v=w.querySelector("video"),b=w.querySelector("button"),c=navigator.connection;',
+  'if((c&&c.saveData)||matchMedia("(prefers-reduced-motion: reduce)").matches){',
+  'v.removeAttribute("autoplay");v.preload="none";v.load()}',
+  'function s(){b.textContent=v.paused?"播放":"暫停"}',
+  'v.addEventListener("play",s);v.addEventListener("pause",s);',
+  'b.onclick=function(){if(v.paused){var p=v.play();p&&p.catch(function(){})}else v.pause()};',
+  's();b.hidden=false',
+  '})(document.currentScript.parentNode)',
+].join('');
 ---
 
-<div data-shell class:list={['aspect-video bg-raised', className]} role="img" aria-label={label}></div>
+{
+  video ? (
+    <div class:list={['relative aspect-video w-full overflow-hidden bg-raised', className]}>
+      <video
+        class="absolute inset-0 size-full object-cover"
+        src={video}
+        poster={posterSrc}
+        aria-label={label}
+        muted
+        loop
+        playsinline
+        autoplay
+        preload="metadata"
+      />
+      <button
+        type="button"
+        hidden
+        class="absolute top-3 right-3 cursor-pointer rounded-btn border border-line-strong bg-bg/80 px-3 py-1 text-label text-fg hover:border-accent hover:text-accent"
+      >
+        暫停
+      </button>
+      <script is:inline set:html={GATE} />
+    </div>
+  ) : (
+    <Cover src={poster} alt={label} placeholder={label} class={className} />
+  )
+}

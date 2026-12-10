@@ -1,7 +1,12 @@
 ---
-// 空殼（階段 0）。介面見 src/components/README.md，由 Session D 實作。
+// 首頁「AI 開發方式」：工作方式（brief 第 6 節最後一段）→ 數字格（profile.aiStats）→ HD-2D 例證（brief 5.5）。
+// 數字一律來自 profile.yaml，這裡不寫任何數字。showcase 不存在時，例證那張卡整個不畫。
+import { render } from 'astro:content';
 import type { Profile } from '../../lib/profile';
-import type { Work } from '../../lib/works';
+import { workUrl, type Work } from '../../lib/works';
+import StatGrid from '../home/StatGrid.astro';
+import Cover from '../media/Cover.astro';
+import VideoClip from '../media/VideoClip.astro';
 
 interface Props {
   profile: Profile;
@@ -9,9 +14,55 @@ interface Props {
   showcase?: Work;
 }
 
-const { profile } = Astro.props;
+const { profile, showcase } = Astro.props;
+
+const principles = [
+  '我負責設計，實作交給多個並行的 agent。',
+  '驗收靠自動化測試、靜態檢查和事先寫好的規則。',
+  'agent 會複製程式碼裡現有的寫法，所以先把好的寫法寫成規範與範本。',
+  '被擋下的 PR 與教訓紀錄都公開。',
+];
+
+const Content = showcase ? (await render(showcase)).Content : undefined;
+const shot = showcase?.data;
+const mediaLabel = shot ? (shot.coverAlt ?? `${shot.title} 短片`) : '';
 ---
 
-<section id="ai" aria-label="AI 開發方式" data-shell class="py-12">
-  <p class="text-muted">AI 開發方式（{profile.aiStats.length} 個數字）待實作</p>
+<section id="ai" aria-labelledby="ai-title" class="flex flex-col gap-6 py-12">
+  <h2 id="ai-title" class="text-section font-bold">AI 開發方式</h2>
+
+  <div class="flex max-w-[46rem] flex-col gap-3">
+    <ul class="list-disc pl-5 text-body leading-[1.9] text-soft">
+      {principles.map((p) => <li>{p}</li>)}
+    </ul>
+    <p class="text-small leading-[1.7] text-muted">在現職以 Claude Code 帶多 agent，公司因此替整個程式團隊買了 Claude 席位。</p>
+  </div>
+
+  <StatGrid stats={profile.aiStats} label="AI 開發流程的數字" />
+
+  {
+    showcase && shot && Content && (
+      <article
+        aria-labelledby="ai-showcase-title"
+        class="flex flex-wrap overflow-hidden rounded-card border border-line bg-surface"
+      >
+        {shot.clip ? (
+          <VideoClip src={shot.clip} poster={shot.cover} label={mediaLabel} class="flex-[1_1_460px]" />
+        ) : (
+          <Cover src={shot.cover} alt={mediaLabel} placeholder={`${shot.title} 畫面`} class="flex-[1_1_460px]" />
+        )}
+        <div class="flex min-w-0 flex-[1_1_380px] flex-col gap-4 p-7 sm:p-9">
+          <h3 id="ai-showcase-title" class="text-card font-bold">
+            {shot.title}
+          </h3>
+          <div class="text-body leading-[1.8] text-muted [&_p+p]:mt-3">
+            <Content />
+          </div>
+          <a href={workUrl(showcase)} class="mt-auto font-bold">
+            {shot.title} 作品頁 →
+          </a>
+        </div>
+      </article>
+    )
+  }
 </section>

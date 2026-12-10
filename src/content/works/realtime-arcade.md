@@ -54,6 +54,8 @@ metrics:
 links:
   demo: https://arcade-next.miskawu.com
   repo: https://github.com/MiskaWu/realtime-arcade
+cover: /media/realtime-arcade-cover.jpg
+coverAlt: realtime-arcade 預備環境的大廳：上方是搶記憶體的主視覺，下方列出搶記憶體、百家樂、霓虹果園（老虎機）三款。
 ---
 
 > **純積分、非真錢。** 全部只用遊戲內積分，不儲值、不兌換、不碰現金。這是博弈技術展示，不是博弈商品。

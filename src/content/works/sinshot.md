@@ -32,6 +32,8 @@ metrics:
     note: 七課縮成三課
 links:
   site: https://sinshot.com/zh-hant/
+cover: /media/sinshot-cover.jpg
+coverAlt: SinShot 網站首頁：站名、介紹與最新作品香鬆2G 的主視覺。
 ---
 
 一個人用 AI 從企劃、前後端做到上線，一個多月推出四款瀏覽器小遊戲，用行銷與營運實驗找產品的價值和方向。

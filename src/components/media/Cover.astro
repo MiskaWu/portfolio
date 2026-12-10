@@ -3,6 +3,7 @@
 // aspect="video"（預設）：16:9，寬度跟著父元素。
 // aspect="fill"：撐滿父元素（主打卡左欄）。父元素要有高度，例如設計稿左欄的 flex: 1 1 460px + min-height 340；
 //   圖片用絕對定位鋪滿、object-fit: cover，不會反過來把父元素撐高。
+//   裁切對齊上緣：封面多半是網頁或遊戲截圖，站名與主視覺在上方，手機上圖區變矮時不會被切掉。
 // 佔位框只是「這裡之後會有圖」的視覺提示，沒有圖可描述，所以對螢幕閱讀器隱藏（aria-hidden）。
 import { existingAsset } from '../../lib/assets';
 
@@ -34,7 +35,7 @@ const ratio = { width: 1600, height: 900 };
           {...ratio}
           loading="lazy"
           decoding="async"
-          class="absolute inset-0 size-full object-cover"
+          class="absolute inset-0 size-full object-cover object-top"
         />
       </div>
     ) : (

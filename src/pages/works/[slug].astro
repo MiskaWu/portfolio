@@ -1,10 +1,10 @@
 ---
 // 作品詳細頁：每個作品檔（含 kind: past 的舊作）自動產生一頁。
-// 順序：WorkHeader → MetricList → 架構圖（frontmatter 有 diagram 才畫）→ 正文 → 回首頁。
+// 順序：WorkHeader → 數字格（StatGrid）→ 架構圖（frontmatter 有 diagram 才畫）→ 正文 → 回首頁。
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import WorkHeader from '../../components/work/WorkHeader.astro';
-import MetricList from '../../components/work/MetricList.astro';
+import StatGrid from '../../components/shared/StatGrid.astro';
 import Prose from '../../components/work/Prose.astro';
 import { diagrams } from '../../components/work/diagrams';
 import { getWorks, type Work } from '../../lib/works';
@@ -33,7 +33,7 @@ const backHref = work.data.kind === 'past' ? '/#career' : '/#works';
 <Base title={work.data.title} description={work.data.summary}>
   <article class="flex flex-col gap-10 pb-4 md:gap-12">
     <WorkHeader work={work} />
-    <MetricList metrics={work.data.metrics} variant="grid" />
+    <StatGrid stats={work.data.metrics} label="重點數字" />
     {Diagram && <Diagram />}
     {
       hasBody && (

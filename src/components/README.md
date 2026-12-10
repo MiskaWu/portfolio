@@ -50,6 +50,7 @@
 | `WorkCard` | `{ work: Work }` | 名稱、`summary`、前兩個 tags 與一個可見數字、往外連結；整張可點到詳細頁。 |
 | `CareerTimeline` | `{ works: Work[] }` | `<section id="career">`，標題「經歷」；每列有期間、公司、作品名、角色、`summary`、影片連結（`links.video`）。 |
 | `Skills` | `{ skills: SkillGroup[]; works: Work[] }` | `<section id="skills">`。技能只在至少一個作品的 `tags` 含同一字串時顯示，並連到那些作品；整組都沒配到就不畫那組。不畫百分比條。 |
+| `StatGrid` | `{ stats: Stat[]; label: string }` | 設計稿的數字格（1px 分隔線、外框圓角 12、`minmax(200px, 1fr)`）。經過 `visibleMetrics`；數字用 `splitStatValue` 拆大字（display 32px）與小字單位；有 `work` 時整格連到 `workUrl(work)`；`note` 用小字附在說明後。Hero 與 AiWorkflow 共用，D 不另做一套。 |
 
 ### 作品詳細頁 `src/pages/works/`、`src/components/work/`（Session C）
 
@@ -69,7 +70,7 @@
 |---|---|---|
 | `VideoClip` | `{ src: string; poster?: string; label: string; class?: string }` | `<video muted loop playsinline autoplay preload="metadata" poster>`；省流量（`navigator.connection.saveData`）或 `prefers-reduced-motion` 時只顯示 poster。src 不存在就只顯示 poster 或佔位。 |
 | `Cover` | `{ src?: string; alt: string; placeholder: string; aspect?: 'video' \| 'fill'; class?: string }` | 有圖畫圖（`loading="lazy"`、寬高屬性避免版面跳動），沒圖畫設計稿的佔位框（raised 底、faint 字）。 |
-| `AiWorkflow` | `{ profile: Profile; showcase?: Work }` | `<section id="ai">`，標題「AI 開發方式」。工作方式文案（brief 第 6 節）、`profile.aiStats` 數字格、`showcase` 的短片與正文（`render(showcase)`，正文是 brief 5.5 的文案）。 |
+| `AiWorkflow` | `{ profile: Profile; showcase?: Work }` | `<section id="ai">`，標題「AI 開發方式」。工作方式文案（brief 第 6 節）、`profile.aiStats` 用 `../home/StatGrid.astro` 畫、`showcase` 的短片與正文（`render(showcase)`，正文是 brief 5.5 的文案）。 |
 
 ## 作品檔約定（Session A）
 

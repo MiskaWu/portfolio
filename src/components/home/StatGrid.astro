@@ -1,0 +1,25 @@
+---
+// 空殼（階段 0）。介面見 src/components/README.md，由 Session B 實作；Hero 與 AiWorkflow 共用。
+import type { Stat } from '../../lib/profile';
+import { visibleMetrics } from '../../lib/works';
+
+interface Props {
+  stats: Stat[];
+  /** 給螢幕閱讀器的名稱，例如「重點數字」。 */
+  label: string;
+}
+
+const shown = visibleMetrics(Astro.props.stats);
+---
+
+{
+  shown.length > 0 && (
+    <ul data-shell aria-label={Astro.props.label}>
+      {shown.map((s) => (
+        <li>
+          {s.value} {s.label}
+        </li>
+      ))}
+    </ul>
+  )
+}

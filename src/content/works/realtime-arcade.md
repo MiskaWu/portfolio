@@ -64,7 +64,7 @@ heroNote: 三款都是試營運：已開放，正式營運前可能調整，還�
 claims:
   - id: C1
     title: 做得出博弈玩法的產品，不只一款
-    evidence: 三種玩法都能玩：搶記憶體（四人同房、捕魚機式即時射擊）、百家樂（共用牌桌）、霓虹果園（老虎機）。
+    evidence: 三種玩法都在正式站以試營運上線：搶記憶體（四人同房、捕魚機式即時射擊）、百家樂（共用牌桌）、霓虹果園（老虎機）。
     links:
       - label: 搶記憶體
         href: https://arcade.miskawu.com/memory-rush/
@@ -96,7 +96,7 @@ claims:
     missing: 「多做一款要多少成本」整理成一頁。
   - id: C4
     title: 懂整門生意
-    evidence: 營運後台：三款並排看押注、派彩、RTP 與容許範圍（目前為示範資料）。GM 後台：四種角色 × 九個動作的權限表、雙人核准、雜湊串起的稽核。
+    evidence: 營運後台：三款並排看押注、派彩、RTP 與容許範圍。GM 後台：四種角色 × 九個動作的權限表、雙人核准、雜湊串起的稽核。兩個後台都已上正式站，目前是示範資料：營運後台的數字由演練 bot 產生、不是實際營運數字，GM 是免登入的唯讀頁。
     links:
       - label: 營運後台（示範資料）
         href: https://arcade.miskawu.com/backoffice/
@@ -108,12 +108,12 @@ claims:
     missing: 營運後台接真實數字、GM 在正式站寫入、上線後優化。
   - id: C5
     title: 能上線與維運
-    evidence: 主線每次更新自動部署預備站並跑冒煙測試；正式站要我在 GitHub 按「核准部署」。部署走短效身分（OIDC），沒有長期金鑰。
+    evidence: 主線每次更新自動部署預備站並跑冒煙測試；正式站每次發布都要我在 GitHub 按「核准部署」，2026/12/11 用它上了 v1.0.0 與 v1.0.1（第一次缺三個秘密參數失敗，補上後重跑）。部署走短效身分（OIDC），沒有長期金鑰。
     links:
       - label: 上架流程
         href: https://github.com/MiskaWu/realtime-arcade/blob/main/.github/workflows/release.yml
     status: partial
-    missing: EKS 只有 Helm 套件，叢集還沒實測。
+    missing: EKS 只有 Helm 套件，叢集還沒實測；版本標籤被 repo 規則擋下，還沒打上。
   - id: C6
     title: 誠實、會取捨
     evidence: 驗收條件先訂、每項一檔；每個取捨寫成裁決紀錄；每份教訓盡量補成自動檢查；沒過門檻的遊戲在畫面上直接標「試營運」。
@@ -152,7 +152,7 @@ breakIt:
       href: https://github.com/MiskaWu/realtime-arcade/blob/main/docs/results/gate-stats.json
 limitations:
   - 斷線重連只重試約 5 秒，重新整理會丟座位。
-  - 百家樂與老虎機的帳放在記憶體，預備站每次部署都會清空；只有搶記憶體用 PostgreSQL。
+  - 百家樂與老虎機的帳放在伺服器記憶體，伺服器重啟就清空：正式站每次發布新版本、預備站每次部署、主機重開都會；只有搶記憶體用 PostgreSQL。
   - AI 代理用我的 GitHub 身分：審查與上架核准是流程規則，不是技術隔離。
 notice:
   title: 純積分、非真錢

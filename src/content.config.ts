@@ -1,4 +1,4 @@
-// 作品與個人資料的 schema（brief 第 4 節）。階段 0 凍結：要改請在 PR 描述提出，由整合者處理。
+// 作品與個人資料的 schema（brief 第 4 節，另加照設計稿呈現與詳細頁證據區塊的選填欄位）。欄位說明給人看的版本在 HOW_TO_ADD_WORK.md。
 // brief 寫的是 src/content/config.ts，那是 Astro 4 的舊位置；Astro 7 的官方位置是 src/content.config.ts。
 import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
@@ -22,6 +22,22 @@ const metric = z.object({
     .optional()
     .transform((v) => (v == null ? '' : String(v).trim())),
   note: z.string().optional(),
+});
+
+/** 一個連結：按鈕或文字連結的字與網址。 */
+const link = z.object({ label: z.string().min(1), href });
+
+/**
+ * 作品的一個主張（詳細頁的主張卡）：主張一句、30 秒內點得到的證據、證據齊不齊、還缺什麼。
+ * status 講的是證據完整度，不是上線狀態：complete＝證據齊，partial＝部分。
+ */
+const claim = z.object({
+  id: z.string().min(1),
+  title: z.string().min(1),
+  evidence: z.string().min(1),
+  links: z.array(link).default([]),
+  status: z.enum(['complete', 'partial']),
+  missing: z.string().optional(),
 });
 
 const works = defineCollection({
@@ -67,6 +83,23 @@ const works = defineCollection({
       diagram: z.string().optional(),
       /** 首頁「AI 開發方式」區要嵌入的作品（影片用 clip、文案用正文）。全站最多一個。 */
       aiShowcase: z.boolean().default(false),
+
+      // ↓ 詳細頁用證據說話的區塊（realtime-arcade 的 C1–C7），全部可省略；沒填就不畫。
+      /** 頁首按鈕下方的一行說明，例如試營運的意思。 */
+      heroNote: z.string().optional(),
+      /** 主張卡，依序畫；頁首會多一顆「看 N 個主張的證據」。 */
+      claims: z.array(claim).default([]),
+      /** 給工程審查者的「試著弄斷它」步驟；頁首會多一顆「試著弄斷它」。 */
+      breakIt: z
+        .object({
+          intro: z.string().optional(),
+          steps: z.array(z.object({ title: z.string().min(1), text: z.string().min(1), href: href.optional() })).min(1),
+        })
+        .optional(),
+      /** 已知限制，一條一句。 */
+      limitations: z.array(z.string().min(1)).default([]),
+      /** 頁尾的強調框，例如「純積分、非真錢」聲明。 */
+      notice: z.object({ title: z.string().min(1), text: z.string().min(1) }).optional(),
     })
     .superRefine((w, ctx) => {
       if (w.kind === 'past' && !w.company) {

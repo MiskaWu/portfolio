@@ -43,11 +43,14 @@
 | `ai/` | `AiWorkflow` | `{ profile; showcase? }` | `<section id="ai">`「AI 開發方式」。工作方式、`aiStats`、`aiShowcase` 作品的短片與正文。 |
 | `media/` | `VideoClip` | `{ src; poster?; label; class? }` | `muted loop playsinline autoplay preload="metadata"`；省流量或減少動態時只顯示 poster；有暫停鈕。 |
 | `media/` | `Cover` | `{ src?; alt; placeholder; aspect?: 'video' \| 'fill'; class? }` | 有圖畫圖（lazy），沒圖畫佔位框。 |
-| `work/` | `WorkHeader` | `{ work }` | 作品名、膠囊、摘要、期間／公司／角色／狀態（舊作不顯示狀態）、tags、對應職缺、連結。 |
+| `work/` | `WorkHeader` | `{ work }` | 作品名、膠囊、摘要、期間／公司／角色／狀態（舊作不顯示狀態）、tags、對應職缺、連結；有主張卡或「試著弄斷它」時多頁內入口按鈕，`heroNote` 放按鈕下。 |
 | `work/` | `Prose` | slot | 正文排版。正文標題從 `##` 開始（頁面的 h1 是作品名）。 |
+| `work/` | `ClaimCards` | `{ claims }` | 主張卡（`id="claims"`）：主張、證據與連結、證據齊／部分、還缺什麼。沒有 claims 就不畫。 |
+| `work/` | `BreakIt` | `{ breakIt }` | 「試著弄斷它」步驟（`id="break"`）。 |
+| `work/` | `Limitations` | `{ limitations; notice? }` | 頁尾的已知限制與強調框，兩者都沒有就不畫。 |
 | `work/diagrams/` | `index.ts`、`ArcadeArchitecture` | — | 架構圖註冊表；作品 frontmatter 的 `diagram` 對到這裡，代號不存在時建置失敗。 |
 
-作品詳細頁是 `src/pages/works/[slug].astro`：`WorkHeader` → `StatGrid`（metrics）→ 架構圖（若有）→ 正文 → 回首頁。
+作品詳細頁是 `src/pages/works/[slug].astro`：`WorkHeader` → `StatGrid`（metrics）→ `ClaimCards` → `BreakIt` → 架構圖 → 正文 → `Limitations` → 回首頁；除了頁首與正文，都是作品檔有填才畫。
 
 ## 作品檔約定
 

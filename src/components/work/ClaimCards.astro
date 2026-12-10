@@ -1,0 +1,61 @@
+---
+// 主張卡（作品檔的 claims）：主張一句、30 秒內點得到的證據、證據齊不齊、還缺什麼。
+// 標籤講的是證據完整度，不是上線狀態；標籤一定有字（證據齊／部分），不只靠顏色分辨。
+// 頁首的「看 N 個主張的證據」按鈕跳到這裡的 id="claims"。
+import type { Work } from '../../lib/works';
+
+interface Props {
+  claims: Work['data']['claims'];
+}
+
+const { claims } = Astro.props;
+const COUNT = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+const STATUS = {
+  complete: { text: '證據齊', class: 'bg-accent-tint text-accent' },
+  partial: { text: '部分', class: 'border border-line-strong text-soft' },
+} as const;
+---
+
+{
+  claims.length > 0 && (
+    <section id="claims" aria-labelledby="claims-heading" class="flex scroll-mt-6 flex-col gap-6">
+      <div class="flex flex-col gap-2">
+        <h2 id="claims-heading" class="text-section font-bold">
+          {COUNT[claims.length] ?? claims.length}個主張
+        </h2>
+        <p class="text-body text-muted">每張卡：主張、30 秒內點得到的證據、還缺什麼。標籤講證據齊不齊，不是上線狀態。</p>
+      </div>
+      <ul class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {claims.map((c) => (
+          <li class="flex min-w-0 flex-col gap-3 rounded-card border border-line bg-surface p-6">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-display text-label text-muted">{c.id}</span>
+              <span class:list={['rounded-full px-2.5 py-0.5 text-label font-bold', STATUS[c.status].class]}>
+                <span class="sr-only">證據：</span>
+                {STATUS[c.status].text}
+              </span>
+            </div>
+            <h3 class="text-lead leading-snug font-bold">{c.title}</h3>
+            <p class="text-body leading-7 wrap-break-word">{c.evidence}</p>
+            {c.links.length > 0 && (
+              <ul aria-label={`${c.id} 的證據連結`} class="flex flex-wrap gap-x-5">
+                {c.links.map((l) => (
+                  <li>
+                    <a
+                      href={l.href}
+                      rel={/^https?:\/\//.test(l.href) ? 'noopener' : undefined}
+                      class="inline-flex min-h-11 items-center text-small font-bold"
+                    >
+                      {l.label} →
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {c.missing && <p class="mt-auto border-t border-line pt-3 text-small text-muted">還缺：{c.missing}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

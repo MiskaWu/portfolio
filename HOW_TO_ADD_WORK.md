@@ -90,6 +90,42 @@ aiShowcase: false            # true＝嵌進首頁「AI 開發方式」區；全
 | `highlights` | 否 | 主打卡片上的條列，3–5 條。 |
 | `diagram` | 否 | 架構圖代號，要在 `src/components/work/diagrams/index.ts` 註冊過，否則建置失敗。 |
 | `aiShowcase` | 否 | 嵌進首頁「AI 開發方式」區的作品，正文就是那一區的文案。全站超過一個會建置失敗。 |
+| `heroNote` | 否 | 詳細頁按鈕下方的一行說明，例如「三款都是試營運：…」。 |
+| `claims` | 否 | 詳細頁的主張卡，見下面「用證據說話的區塊」。 |
+| `breakIt` | 否 | 詳細頁的「試著弄斷它」步驟。 |
+| `limitations` | 否 | 詳細頁頁尾的已知限制，一條一句。 |
+| `notice` | 否 | 詳細頁頁尾的強調框（`title`、`text`），例如「純積分、非真錢」聲明。 |
+
+## 用證據說話的區塊（選填）
+
+給想讓讀者自己驗證的作品用，realtime-arcade 是範例。有填才畫，沒填的作品頁不變。
+
+```yaml
+heroNote: 三款都是試營運：已開放，正式營運前可能調整。
+claims:                      # 依序畫成主張卡；頁首多一顆「看 N 個主張的證據」
+  - id: C1
+    title: 主張一句
+    evidence: 30 秒內點得到、驗得到的證據，一兩句。
+    links:                   # 證據連結，可省略
+      - label: 去試
+        href: https://…
+    status: complete         # complete＝證據齊；partial＝部分（講證據完整度，不是上線狀態）
+    missing: 還缺什麼，一句（可省略）
+breakIt:                     # 頁首多一顆「試著弄斷它」
+  intro: 給想深挖的工程師。
+  steps:
+    - title: 搶記憶體
+      text: 怎麼測、看什麼。
+      href: https://…        # 可省略
+limitations:
+  - 已知限制一句。
+notice:
+  title: 純積分、非真錢
+  text: 所有遊戲只用遊戲內積分：不儲值、不兌換、不碰現金。
+```
+
+- 主張卡裡的數字和 `metrics` 一樣要有出處；寫「截至哪天」的數字，過一陣子要回來更新。
+- 還沒做完的可以寫，標 `partial`，並在 `missing` 寫清楚缺什麼。
 
 `jobFit` 的編號（定義在 `src/lib/works.ts`）：
 
@@ -130,8 +166,9 @@ aiShowcase: false            # true＝嵌進首頁「AI 開發方式」區；全
 
 1. 把 `metrics` 裡效能那幾格的 `value` 從 `TBD` 改成實測數字，`note` 寫壓測條件（只放雲端實機的數字）。用不到的格子刪掉，要加的照同樣格式加。
 2. 正文最後「效能」那段目前寫著「壓測進行中」，改成壓測的條件與結果。
+3. 主張卡裡證據有變的（例如 C5 的 EKS 實測做完了），改那張卡的 `evidence`、`status`、`missing`。
 
-首頁卡片與詳細頁會自動顯示新數字。
+首頁卡片與詳細頁會自動顯示新數字。教訓與裁決的筆數寫著「截至哪天」；教訓筆數在 `metrics` 與 `src/data/profile.yaml` 的 `aiStats` 各有一處，更新時兩處一起改。
 
 ### 新增一段經歷
 

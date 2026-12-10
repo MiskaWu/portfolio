@@ -1,0 +1,37 @@
+---
+// 「試著弄斷它」（作品檔的 breakIt）：給想深挖的工程師，一步一個可以自己動手的測法。
+// 頁首的「試著弄斷它」按鈕跳到這裡的 id="break"。
+import type { Work } from '../../lib/works';
+
+interface Props {
+  breakIt: NonNullable<Work['data']['breakIt']>;
+}
+
+const { breakIt } = Astro.props;
+---
+
+<section
+  id="break"
+  aria-labelledby="break-heading"
+  class="flex scroll-mt-6 flex-col gap-4 rounded-card border border-line bg-surface p-6 md:p-8"
+>
+  <h2 id="break-heading" class="text-section font-bold">試著弄斷它</h2>
+  {breakIt.intro && <p class="text-body text-muted">{breakIt.intro}</p>}
+  <ol class="flex list-decimal flex-col gap-3 pl-5.5 text-body leading-7 text-soft marker:text-muted">
+    {
+      breakIt.steps.map((s) => (
+        <li class="wrap-break-word">
+          <b class="text-fg">{s.title}</b>：{s.text}
+          {s.href && (
+            <>
+              {' '}
+              <a href={s.href} rel={/^https?:\/\//.test(s.href) ? 'noopener' : undefined} class="font-bold whitespace-nowrap">
+                去試 →
+              </a>
+            </>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</section>

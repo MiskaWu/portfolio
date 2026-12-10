@@ -1,0 +1,45 @@
+---
+// 已知限制（作品檔的 limitations）與強調框（notice，例如「純積分、非真錢」聲明），並排放在頁尾。
+// 兩者都沒有就不畫。
+import type { Work } from '../../lib/works';
+
+interface Props {
+  limitations: Work['data']['limitations'];
+  notice?: Work['data']['notice'];
+}
+
+const { limitations, notice } = Astro.props;
+---
+
+{
+  (limitations.length > 0 || notice) && (
+    <div class="flex flex-wrap gap-5">
+      {limitations.length > 0 && (
+        <section
+          aria-labelledby="limits-heading"
+          class="flex min-w-0 flex-[2_1_28rem] flex-col gap-3 rounded-card border border-line bg-surface p-6"
+        >
+          <h2 id="limits-heading" class="text-card font-bold">
+            已知限制
+          </h2>
+          <ul class="flex list-disc flex-col gap-1 pl-5 text-body leading-7 text-soft marker:text-muted">
+            {limitations.map((l) => (
+              <li class="wrap-break-word">{l}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {notice && (
+        <section
+          aria-labelledby="notice-heading"
+          class="flex min-w-0 flex-[1_1_18rem] flex-col gap-3 rounded-card bg-accent-tint p-6"
+        >
+          <h2 id="notice-heading" class="text-card font-bold text-accent">
+            {notice.title}
+          </h2>
+          <p class="text-body leading-7 text-fg">{notice.text}</p>
+        </section>
+      )}
+    </div>
+  )
+}

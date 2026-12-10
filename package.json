@@ -6,12 +6,13 @@
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",
-    "build": "astro check && astro build",
+    "build": "node scripts/check-node-version.mjs && astro check && astro build && node scripts/check-dist.mjs && node scripts/check-links.mjs --internal-only",
     "preview": "astro preview",
     "check:dist": "node scripts/check-dist.mjs",
     "check:links": "node scripts/check-links.mjs",
     "test:add-work": "node scripts/acceptance-add-work.mjs",
-    "lhci": "lhci autorun --config=./scripts/lighthouserc.yml"
+    "lhci": "lhci autorun --config=./scripts/lighthouserc.yml",
+    "check:node": "node scripts/check-node-version.mjs"
   },
   "devEngines": {
     "runtime": {

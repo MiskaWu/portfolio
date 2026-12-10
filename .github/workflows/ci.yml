@@ -32,14 +32,9 @@ jobs:
           require-lockfile: true
           cache: true
 
-      - name: 建置（含 astro check 的型別與內容 schema 驗證）
+      # build 本身就含 Node 版本一致、astro check（型別與內容 schema）、畫面無 TBD 與聲明、站內連結；和 Workers Builds 擋部署的是同一條指令。
+      - name: 建置與決定性檢查
         run: pnpm run build
-
-      - name: 畫面上沒有 TBD、realtime-arcade 有「純積分、非真錢」聲明
-        run: pnpm run check:dist
-
-      - name: 站內連結與錨點
-        run: pnpm run check:links --internal-only
 
       - name: 保存 dist 給外部連結與 Lighthouse 用
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

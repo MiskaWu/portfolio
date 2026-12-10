@@ -26,7 +26,7 @@
 
 - Worker 名稱要和 `wrangler.jsonc` 的 `name`（`portfolio`）一樣，部署才會落在同一個 Worker。
 - pnpm 版本：Workers Builds 用 Corepack 讀 `package.json` 的 `packageManager`（`pnpm@12.18.0`）。
-- Node 版本：Workers Builds 自己只看 `NODE_VERSION` 變數或 `.node-version`／`.nvmrc`，預設 Node 24。我們的 `package.json` 用 `devEngines.runtime` 宣告 Node 26.15.0，`pnpm install` 會把它下載進 `node_modules`，之後 `pnpm run`／`pnpm exec` 都用這一版。建置紀錄如果顯示 Node 版本不對而失敗，在 Build variables 加 `NODE_VERSION` = `26.15.0`。
+- Node 版本：Workers Builds 只讀 `.node-version`（預設 Node 24），本機 pnpm 讀 `package.json` 的 `devEngines.runtime`。兩處都寫 26.15.0，`pnpm run build` 第一步會比對，不一致就建置失敗。升級 Node 時兩處一起改。
 - 建置紀錄：**Deployments** 分頁 → **View build history**。
 
 ## 2. 開關 Web Analytics
@@ -69,7 +69,7 @@ GitHub Actions（`.github/workflows/ci.yml`）在 push 到 `main` 與每個 pull
 
 | 指令 | 做什麼 |
 |---|---|
-| `pnpm run build` | 型別與作品 schema 檢查，輸出到 `dist/` |
+| `pnpm run build` | Node 版本一致、型別與作品 schema 檢查、輸出到 `dist/`，接著跑下面兩條 check（Workers Builds 也是跑這條，所以它們會擋部署） |
 | `pnpm run check:dist` | `dist` 的可見文字不能有「TBD」；有 realtime-arcade 詳細頁時要同時有「純積分」「非真錢」 |
 | `pnpm run check:links --internal-only` | 站內連結對得到檔案、`#錨點` 存在 |
 | `pnpm run check:links` | 再加外部連結（HEAD 不通改 GET，逾時 15 秒、重試 2 次、同時 4 個，2xx／3xx 算通過） |
@@ -85,18 +85,17 @@ GitHub Actions（`.github/workflows/ci.yml`）在 push 到 `main` 與每個 pull
 **部署用 Workers Builds，不用 GitHub Actions。** 依全域規則「部署到 Cloudflare：選哪條路」逐條對照，沒有命中改用 GitHub Actions 的條件：
 
 1. Git 在 github.com。
-2. 建置只要 Node 與 pnpm，都在 Workers Builds 的建置環境裡（pnpm 走 Corepack；Node 26 由 pnpm 依 `devEngines` 下載）。
+2. 建置只要 Node 與 pnpm，都在 Workers Builds 的建置環境裡（pnpm 走 Corepack 讀 `packageManager`；Node 讀 `.node-version`）。
 3. 建置在本機約 3 秒，遠低於 10 分鐘。
-4. 部署前不需要過瀏覽器測試：檢查刻意不擋部署（見下一段）。
+4. 部署前不需要過瀏覽器測試；會擋部署的只有建置指令裡的決定性檢查（見下一段）。
 5. 一個人維護。
 6. 同帳號的其他專案同時建置時會排隊；作品集不趕這幾分鐘。
 
 好處是 Cloudflare 的權杖不用放進 GitHub，repo 公開也沒有金鑰外洩的面。
 
-**GitHub Actions 只做檢查、不擋部署。**
+**擋部署的只有決定性的檢查，其他檢查只在 GitHub Actions 回報。**
 
 - 外部連結會因為對方網站暫時掛掉、限流或擋機器人而失敗，跟這次改動無關；拿它擋上線，等於讓別人的網站決定我們能不能更新。
-- 作品檔的 schema 錯誤已經在 Workers Builds 的建置裡擋下：`pnpm run build` 先跑 `astro check`，失敗就不會部署。
+- 決定性的檢查（同樣輸入永遠同樣結果）寫進 `pnpm run build`，Workers Builds 建置失敗就不部署：Node 版本一致、`astro check`（型別與作品 schema）、畫面上沒有「TBD」、realtime-arcade 有「純積分、非真錢」、站內連結與錨點都對得到。
 - Lighthouse 分數在共用的 CI 機器上會上下跳，當趨勢看，不當關卡。
 
-可以再收緊的地方：「TBD」與站內連結的檢查是決定性的（同樣的輸入永遠同樣的結果），想讓它們也擋上線，把第 1 節的 Build command 改成 `pnpm run build && pnpm run check:dist && pnpm run check:links --internal-only`。目前沒有這樣做，等負責人決定。

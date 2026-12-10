@@ -1,6 +1,7 @@
 ---
 // 技能：只列「至少一個作品的 tags 含完全相同字串」的技能，後面列出用到它的作品連結。
 // 整組都沒配到就不畫那組，全部沒配到就不畫整區。不畫百分比條。
+// 作品連結排成一大串，點擊範圍用 24px（WCAG 2.5.8 的下限），不用單獨連結的 44px，免得整區再拉長一倍。
 import type { SkillGroup } from '../../lib/profile';
 import { workUrl, type Work } from '../../lib/works';
 
@@ -46,7 +47,7 @@ const groups = skills
                       <li>
                         <a
                           href={workUrl(w)}
-                          class="text-soft underline decoration-line-strong underline-offset-4 hover:text-accent hover:decoration-accent"
+                          class="inline-flex min-h-6 items-center break-keep text-soft underline decoration-line-strong underline-offset-4 wrap-anywhere hover:text-accent hover:decoration-accent"
                         >
                           {w.data.title}
                         </a>

@@ -21,3 +21,13 @@
     border-radius: 4px;
   }
 }
+
+/* 單獨擺放的連結（導覽、卡片的連結列、頁尾、回首頁、證據連結）：點擊範圍至少 44px 高（Apple HIG），
+   外觀不變。排在一大串清單裡的連結（技能區）改用 min-h-6，也就是 WCAG 2.5.8 的 24px 下限。
+   inline-flex 會吃掉字與箭頭之間的空白，用 column-gap 補回來。 */
+@utility tap {
+  display: inline-flex;
+  align-items: center;
+  column-gap: 0.375rem;
+  min-height: 2.75rem;
+}

@@ -1,12 +1,14 @@
 ---
 // 主打作品大卡：左媒體（有短片放短片，否則封面或佔位）右文字；lg 以下改成上下排。
-// 文字側依序：膠囊 → 作品名 → summary → highlights → 可見的 metrics → 連結。
+// 文字側依序：膠囊 → 作品名 → summary → 連結 → highlights → 可見的 metrics。
+// 連結緊接在 summary 後面，第一個（通常是試玩）是實心按鈕：手機上卡片很長，主要動作不能等捲到卡片底才看到。
+// 封面多半是網站截圖，圖裡就有「開始」這類按鈕；整張封面連到第一個連結，點圖一定有反應。
 import Cover from '../media/Cover.astro';
 import VideoClip from '../media/VideoClip.astro';
 import { existingAsset } from '../../lib/assets';
+import { outLinks } from '../../lib/work-links';
 import { visibleMetrics, workUrl, type Work } from '../../lib/works';
 import MetricLine from '../shared/MetricLine.astro';
-import { outLinks } from './work-links';
 
 interface Props {
   work: Work;
@@ -22,19 +24,24 @@ const clip = existingAsset(d.clip);
 const cover = existingAsset(d.cover);
 const shot = `${d.title} 畫面`;
 const metrics = visibleMetrics(d.metrics).slice(0, MAX_METRICS);
-const links = [...outLinks(work), { href: url, text: '詳細' }];
+const links = [...outLinks(work), { href: url, text: '詳細', external: false }];
+const primary = links[0];
 ---
 
 <article class="flex flex-col overflow-hidden rounded-card border border-line bg-surface lg:flex-row">
-  {/* 格線軌道鎖成 minmax(0,1fr)：媒體自帶的長寬比不能把這一欄撐寬、蓋到右邊的文字 */}
+  {/* 格線軌道鎖成 minmax(0,1fr)：媒體自帶的長寬比不能把這一欄撐寬、蓋到右邊的文字。
+      lg 以下的比例 80:63 對應封面規格（800 寬直式截圖，上面 630 高是重點，見 HOW_TO_ADD_WORK.md）。 */}
   <div
-    class="grid aspect-video min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] overflow-hidden bg-raised lg:aspect-auto lg:min-h-[340px] lg:flex-[1_1_460px]"
+    class="grid aspect-[80/63] min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] overflow-hidden bg-raised lg:aspect-auto lg:min-h-[340px] lg:flex-[1_1_460px]"
   >
     {
       clip ? (
         <VideoClip src={clip} poster={cover} label={`${d.title} 的遊戲畫面短片`} class="h-full w-full" />
       ) : (
-        <Cover src={cover} alt={d.coverAlt ?? shot} placeholder={shot} aspect="fill" class="h-full w-full" />
+        /* 同一個連結在按鈕列已經有一次：這裡不進 Tab 順序、也不重複唸給螢幕閱讀器 */
+        <a href={primary.href} tabindex="-1" aria-hidden="true" class="block size-full">
+          <Cover src={cover} alt={d.coverAlt ?? shot} placeholder={shot} aspect="fill" class="h-full w-full" />
+        </a>
       )
     }
   </div>
@@ -50,10 +57,29 @@ const links = [...outLinks(work), { href: url, text: '詳細' }];
         </ul>
       )
     }
-    <h3 class="font-display text-feature leading-tight font-bold">
+    <h3 class="font-display text-feature leading-tight font-bold break-keep wrap-anywhere">
       <a href={url} class="text-fg hover:text-accent">{d.title}</a>
     </h3>
     <p class="text-body leading-[1.7] text-muted">{d.summary}</p>
+    <ul class="flex flex-wrap items-center gap-x-5 gap-y-2 text-body">
+      {
+        links.map((l, i) => (
+          <li>
+            <a
+              href={l.href}
+              rel={l.external ? 'noopener' : undefined}
+              class:list={[
+                i === 0
+                  ? 'tap rounded-btn bg-accent px-5.5 font-bold text-bg hover:bg-accent-hover hover:text-bg'
+                  : 'tap text-soft hover:text-accent',
+              ]}
+            >
+              {l.text}<span class="sr-only">：{d.title}</span> <span aria-hidden="true">{l.external ? '↗' : '→'}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
     {
       d.highlights.length > 0 && (
         <ul class="list-disc pl-5 text-body leading-[1.9] text-soft">
@@ -74,16 +100,5 @@ const links = [...outLinks(work), { href: url, text: '詳細' }];
         </ul>
       )
     }
-    <ul class="flex flex-wrap gap-x-5 gap-y-2 pt-1 text-body">
-      {
-        links.map((l, i) => (
-          <li>
-            <a href={l.href} class:list={[i === 0 ? 'font-bold' : 'text-soft hover:text-accent']}>
-              {l.text}<span class="sr-only">：{d.title}</span> <span aria-hidden="true">→</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
   </div>
 </article>

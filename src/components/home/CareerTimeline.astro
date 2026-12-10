@@ -24,8 +24,9 @@ const { works } = Astro.props;
           return (
             <li class="grid gap-x-6 gap-y-1.5 border-b border-line py-4.5 text-body wrap-break-word md:grid-cols-[120px_220px_minmax(0,1fr)]">
               <p class="font-display text-muted">{d.period}</p>
-              {/* 一般文字流：作品名太長時在字中間換行，「·」不會單獨掛在行尾；連結靠底線辨認，不只靠顏色 */}
-              <p class="font-medium">
+              {/* 只在空白與「、」換行（break-keep），名字不會斷在字中間；一個詞整段放不下才硬斷（wrap-anywhere）。
+                  「·」跟著公司名，不會單獨掛在行尾；連結靠底線辨認，不只靠顏色 */}
+              <p class="font-medium break-keep wrap-anywhere">
                 {d.company && (
                   <span>
                     {d.company}
@@ -43,10 +44,10 @@ const { works } = Astro.props;
               </p>
               <div class="min-w-0">
                 <p class="text-soft">{d.summary}</p>
-                <p class="flex flex-wrap gap-x-4 pt-1 text-small text-muted">
+                <p class="flex flex-wrap items-center gap-x-4 pt-1 text-small text-muted">
                   <span>{d.role}</span>
                   {video && (
-                    <a href={video} aria-label={`${d.title} 的影片`}>
+                    <a href={video} aria-label={`${d.title} 的影片`} class="tap">
                       影片 <span aria-hidden="true">→</span>
                     </a>
                   )}

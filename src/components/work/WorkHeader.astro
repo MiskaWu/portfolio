@@ -1,6 +1,6 @@
 ---
 // 作品詳細頁的開頭：膠囊、作品名、一句話、連結按鈕（有主張卡或「試著弄斷它」時多頁內入口）、按鈕下的說明；右側是期間／公司／角色／狀態／技術；下方是對應的職缺要求。
-import { existingAsset } from '../../lib/assets';
+import { outLinks } from '../../lib/work-links';
 import { JOB_REQUIREMENTS, STATUS_LABEL, type Work } from '../../lib/works';
 
 interface Props {
@@ -10,22 +10,16 @@ interface Props {
 const { work } = Astro.props;
 const d = work.data;
 
-// 按鈕順序也是重要性：第一個（通常是試玩）用強調色。
-const LINK_LABEL = { demo: '試玩', repo: '原始碼', site: '網站', video: '影片' } as const;
-type LinkKey = keyof typeof LINK_LABEL;
-const outbound = (Object.keys(LINK_LABEL) as LinkKey[]).flatMap((key) => {
-  // 站內檔案（/media/…）不存在就不畫按鈕；外部網址原樣回傳。
-  const href = existingAsset(d.links[key]);
-  return href ? [{ href, label: LINK_LABEL[key], external: /^https?:\/\//.test(href) }] : [];
-});
+// 按鈕順序也是重要性：第一個（通常是試玩）用強調色。對外連結的順序與字和首頁卡片共用 outLinks。
+const outbound = outLinks(work);
 
 // 頁內入口：作品檔有「試著弄斷它」或主張卡時，各多一顆按鈕跳到那一區（id 由 BreakIt、ClaimCards 給）。
 // 排在第一顆對外按鈕之後：先去玩，再給想驗證的人兩個入口，原始碼等其餘連結放最後。
 const COUNT = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
 const n = d.claims.length;
 const inPage = [
-  ...(d.breakIt ? [{ href: '#break', label: '試著弄斷它', external: false }] : []),
-  ...(n > 0 ? [{ href: '#claims', label: `看${COUNT[n] ?? n}個主張的證據`, external: false }] : []),
+  ...(d.breakIt ? [{ href: '#break', text: '試著弄斷它', external: false }] : []),
+  ...(n > 0 ? [{ href: '#claims', text: `看${COUNT[n] ?? n}個主張的證據`, external: false }] : []),
 ];
 const links = [...outbound.slice(0, 1), ...inPage, ...outbound.slice(1)];
 
@@ -71,7 +65,7 @@ const jobs = d.jobFit.map((n) => JOB_REQUIREMENTS[n]).filter(Boolean);
                       : 'border border-line-strong py-[13px] text-fg hover:border-muted hover:text-fg',
                   ]}
                 >
-                  {link.label}
+                  {link.text}
                   {link.external && <span aria-hidden="true">↗</span>}
                 </a>
               </li>

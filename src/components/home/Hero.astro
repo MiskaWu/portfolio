@@ -1,6 +1,7 @@
 ---
 // Hero：職稱 → 大標（headline 一個元素一行）→ 副標 → 三個按鈕 → 數字格（heroStats）。
 // 1366×768 不捲動要看得到大標與三個按鈕：上下留白照設計稿（上 72、下 56），不要再加高。
+// 第三顆是履歷 PDF；履歷檔還沒放進 public 時改成寫信，看完的人一定有一個聯絡的入口。
 import type { Profile } from '../../lib/profile';
 import StatGrid from '../shared/StatGrid.astro';
 
@@ -26,7 +27,13 @@ const secondary =
       >試玩 realtime-arcade</a
     >
     <a href={profile.github} class={secondary}>GitHub</a>
-    {profile.resume && <a href={profile.resume} class={secondary}>履歷 PDF</a>}
+    {
+      profile.resume ? (
+        <a href={profile.resume} class={secondary}>履歷 PDF</a>
+      ) : (
+        <a href={`mailto:${profile.email}`} class={secondary}>寫信給我</a>
+      )
+    }
   </div>
   <div class="pt-8">
     <StatGrid stats={profile.heroStats} label="重點數字" />

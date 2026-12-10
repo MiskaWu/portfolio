@@ -1,11 +1,12 @@
 ---
 // 其他作品的小卡：有 cover 就上方 16:9 封面，作品名、summary、前兩個 tags 與一個可見數字、狀態、往外連結。
 // 整張可點到詳細頁：作品名連結的 ::after 蓋滿整張卡，往外連結墊高一層（z-10）放在它上面，不巢狀連結、不用 JS。
+// 右下角的「詳細 →」只是提示（不是另一個連結），點它會落在整張卡的那一層。
 import Cover from '../media/Cover.astro';
 import { existingAsset } from '../../lib/assets';
 import { STATUS_LABEL, visibleMetrics, workUrl, type Work } from '../../lib/works';
 import MetricLine from '../shared/MetricLine.astro';
-import { hostOf, outLinks } from './work-links';
+import { hostOf, outLinks } from '../../lib/work-links';
 
 interface Props {
   work: Work;
@@ -23,12 +24,12 @@ const links = outLinks(work, (href) => hostOf(href) ?? '網站');
 ---
 
 <article
-  class="relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface transition-colors hover:border-line-strong"
+  class="group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface transition-colors hover:border-line-strong"
 >
   {d.cover && <Cover src={existingAsset(d.cover)} alt={d.coverAlt ?? shot} placeholder={shot} aspect="video" />}
   <div class:list={['flex flex-1 flex-col gap-3 px-7 pb-7 wrap-break-word', d.cover ? 'pt-6' : 'pt-7']}>
     <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-      <h3 class="font-display text-card leading-tight font-bold">
+      <h3 class="font-display text-card leading-tight font-bold break-keep wrap-anywhere">
         <a href={workUrl(work)} class="text-fg after:absolute after:inset-0 after:content-[''] hover:text-accent">
           {d.title}
         </a>
@@ -52,18 +53,23 @@ const links = outLinks(work, (href) => hostOf(href) ?? '網站');
         </div>
       )
     }
-    {
-      links.length > 0 && (
-        <ul class="relative z-10 mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-1 text-body">
-          {links.map((l) => (
-            <li>
-              <a href={l.href}>
-                {l.text}<span class="sr-only">：{d.title}</span> <span aria-hidden="true">→</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      )
-    }
+    <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-1 pt-1 text-body">
+      {
+        links.length > 0 && (
+          <ul class="flex flex-wrap gap-x-5">
+            {links.map((l) => (
+              <li class="relative z-10">
+                <a href={l.href} rel={l.external ? 'noopener' : undefined} class="tap">
+                  {l.text}<span class="sr-only">：{d.title}</span> <span aria-hidden="true">{l.external ? '↗' : '→'}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <span aria-hidden="true" class="tap ml-auto font-bold text-soft group-hover:text-accent">
+        詳細 →
+      </span>
+    </div>
   </div>
 </article>

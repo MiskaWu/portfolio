@@ -1,0 +1,39 @@
+---
+// 詳細頁頁首下方的畫面，和首頁卡片用同一支短片或同一張封面；兩者都沒有就不畫。
+// 短片撐滿寬（16:9）。封面多半是直式手機截圖：放在固定高度的框裡完整顯示（object-contain），
+// 框先佔好高度，圖片載入時版面不跳；整張連到作品的第一個對外連結（通常是試玩），圖裡的按鈕點了有反應。
+import VideoClip from '../media/VideoClip.astro';
+import { existingAsset } from '../../lib/assets';
+import { outLinks } from '../../lib/work-links';
+import type { Work } from '../../lib/works';
+
+interface Props {
+  work: Work;
+}
+
+const { work } = Astro.props;
+const d = work.data;
+const clip = existingAsset(d.clip);
+const cover = existingAsset(d.cover);
+const primary = outLinks(work)[0];
+const alt = d.coverAlt ?? `${d.title} 畫面`;
+---
+
+{
+  clip ? (
+    <VideoClip src={clip} poster={cover} label={`${d.title} 的畫面短片`} class="rounded-card border border-line" />
+  ) : (
+    cover && (
+      <figure class="flex h-80 justify-center overflow-hidden rounded-card border border-line bg-surface p-4 md:h-[28rem]">
+        {primary ? (
+          /* 同一個連結在頁首按鈕已經有一次：這裡不進 Tab 順序、也不重複唸給螢幕閱讀器 */
+          <a href={primary.href} rel={primary.external ? 'noopener' : undefined} tabindex="-1" aria-hidden="true" class="block h-full">
+            <img src={cover} alt={alt} loading="lazy" decoding="async" class="h-full w-auto rounded-md object-contain" />
+          </a>
+        ) : (
+          <img src={cover} alt={alt} loading="lazy" decoding="async" class="h-full w-auto rounded-md object-contain" />
+        )}
+      </figure>
+    )
+  )
+}

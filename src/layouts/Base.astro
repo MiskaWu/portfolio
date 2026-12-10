@@ -18,9 +18,12 @@ const { title, description = profile.description, lang = 'zh-Hant' } = Astro.pro
 const siteName = `${profile.name} ${profile.nameEn}`;
 const fullTitle = title ? `${title}｜${siteName}` : `${siteName}｜${profile.title}`;
 
-// 字型不擋首次繪製：先用系統字，載完再換。
-const fontsHref =
-  'https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap';
+// 字型：中文一律用系統字（tokens.css 的 --font-sans），不下載網頁字型；只有數字與英文作品名用 Space Grotesk。
+// 原本 Noto Sans TC 與 Space Grotesk 都是非同步載入、display=swap：沒有 PingFang 的機器（Android、Windows、
+// GitHub CI 的 Linux）先用備用字畫完整頁，字型到了再換，整頁跟著跳（CI 量到版面位移 0.18～0.38，效能掉到 0.82～0.87）。
+// 現在 Space Grotesk 的樣式表照常載入（只有幾行，先 preconnect），display=optional：
+// 字型來得及就從第一次繪製就用它，來不及這一頁就一直用備用字，畫完之後不會再換字型。
+const fontsHref = 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=optional';
 
 // Cloudflare Web Analytics：建置環境有設 PUBLIC_CF_BEACON_TOKEN 才會載入，拿掉變數就關掉。
 const beaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
@@ -43,8 +46,7 @@ const beaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href={fontsHref} media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href={fontsHref} /></noscript>
+    <link rel="stylesheet" href={fontsHref} />
     <slot name="head" />
   </head>
   <body class="min-h-dvh bg-bg font-sans text-fg antialiased">

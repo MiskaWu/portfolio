@@ -170,7 +170,7 @@ notice:
 2. 正文最後「效能」那段目前寫著「壓測進行中」，改成壓測的條件與結果。
 3. 主張卡裡證據有變的（例如 C5 的 EKS 實測做完了），改那張卡的 `evidence`、`status`、`missing`。
 
-首頁卡片與詳細頁會自動顯示新數字。教訓與裁決的筆數寫著「截至哪天」；教訓筆數在 `metrics` 與 `src/data/profile.yaml` 的 `aiStats` 各有一處，更新時兩處一起改。
+首頁卡片與詳細頁會自動顯示新數字。realtime-arcade 的 AI 流程數字（PR、審查輪、教訓、裁決）一律照它 README 的數字表，寫著「截至哪天」；要更新先更新 README 的表，再改這裡。教訓筆數在 `metrics` 與 `src/data/profile.yaml` 的 `aiStats` 各有一處，兩處一起改。
 
 ### 新增一段經歷
 

@@ -21,7 +21,7 @@
 2. **數字只有兩種畫法**：數字格用 `shared/StatGrid`，卡片上的一行用 `shared/MetricLine`。不要另做第三套；兩者都一定畫出 `note`（「數字是上限／下限」這類但書）。
 3. **站內檔案一律經過 `existingAsset()`**（封面、短片、履歷）。缺檔時改畫佔位框或不畫連結，不留壞連結。
 4. **只用 token**：顏色 `bg`、`surface`、`raised`、`line`、`line-strong`、`fg`、`soft`、`muted`、`faint`、`accent`、`accent-hover`、`accent-tint`；字級 `text-label`(13)、`text-small`(14)、`text-body`(15)、`text-lead`(19)、`text-card`(22)、`text-section`(28)、`text-feature`(30)、`text-stat`(32)、`text-hero`；圓角 `rounded-btn`(8)、`rounded-panel`(12)、`rounded-card`(16)。Tailwind 預設色票已清空。`faint` 對比不足，只能用在佔位框。
-5. **字型**：內文 `font-sans`（Noto Sans TC）；數字與英文作品名 `font-display`（Space Grotesk）。
+5. **字型**：內文 `font-sans` 是系統字（不下載中文網頁字型）；數字與英文作品名 `font-display`（Space Grotesk，`display=optional`，畫完不會換字型）。原因見 `Base.astro`。
 6. **預設零 JS**。只有 `VideoClip` 帶一小段內嵌 script（省流量、減少動態時不自動播放，以及暫停鈕）。
 7. **單獨擺放的連結加 `tap`**（`global.css`）：點擊範圍至少 44px 高。技能區的技能連結是 32px 高的小膠囊。對外連結的順序與字只在 `src/lib/work-links.ts` 定，首頁卡片與詳細頁頁首共用。
 8. **無障礙**：每個 section 有標題或 `aria-label`；圖片有 alt；連結文字說得出去哪裡；不靠顏色傳達唯一資訊。目標 Lighthouse 手機版 Accessibility ≥ 95、Performance ≥ 90。

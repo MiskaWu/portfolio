@@ -1,15 +1,117 @@
 ---
-// 空殼（階段 0）。介面見 src/components/README.md，由 Session C 實作。
-import type { Work } from '../../lib/works';
+// 作品詳細頁的開頭：膠囊、作品名、一句話、連結按鈕；右側是期間／公司／角色／狀態／技術；下方是對應的職缺要求。
+import { existingAsset } from '../../lib/assets';
+import { JOB_REQUIREMENTS, STATUS_LABEL, type Work } from '../../lib/works';
 
 interface Props {
   work: Work;
 }
 
 const { work } = Astro.props;
+const d = work.data;
+
+// 按鈕順序也是重要性：第一個（通常是試玩）用強調色。
+const LINK_LABEL = { demo: '試玩', repo: '原始碼', site: '網站', video: '影片' } as const;
+type LinkKey = keyof typeof LINK_LABEL;
+const links = (Object.keys(LINK_LABEL) as LinkKey[]).flatMap((key) => {
+  // 站內檔案（/media/…）不存在就不畫按鈕；外部網址原樣回傳。
+  const href = existingAsset(d.links[key]);
+  return href ? [{ key, href, label: LINK_LABEL[key], external: /^https?:\/\//.test(href) }] : [];
+});
+
+// 舊作（kind: past）不顯示狀態：它們都是 archived，「已結束」會被讀成遊戲停營。
+const facts = [
+  { term: '期間', desc: d.period },
+  { term: '公司', desc: d.company },
+  { term: '角色', desc: d.role },
+  { term: '狀態', desc: d.kind === 'current' ? STATUS_LABEL[d.status] : undefined },
+].filter((f): f is { term: string; desc: string } => Boolean(f.desc));
+
+const jobs = d.jobFit.map((n) => JOB_REQUIREMENTS[n]).filter(Boolean);
 ---
 
-<header data-shell class="py-10">
-  <h1 class="font-display text-hero font-bold">{work.data.title}</h1>
-  <p class="text-lead text-muted">{work.data.summary}</p>
+<header class="flex flex-col gap-10 pt-8 md:pt-12">
+  <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12">
+    <div class="flex min-w-0 flex-col gap-5">
+      {
+        d.badges.length > 0 && (
+          <ul aria-label="標記" class="flex flex-wrap gap-2 text-label">
+            {d.badges.map((badge, i) => (
+              <li class:list={['rounded-full px-2.5 py-1', i === 0 ? 'bg-accent-tint text-accent' : 'bg-raised text-soft']}>
+                {badge}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <h1 class="font-display text-hero font-bold wrap-break-word">{d.title}</h1>
+      <p class="max-w-160 text-lead text-muted">{d.summary}</p>
+      {
+        links.length > 0 && (
+          <ul aria-label="作品連結" class="flex flex-wrap gap-3 pt-2">
+            {links.map((link, i) => (
+              <li>
+                <a
+                  href={link.href}
+                  rel={link.external ? 'noopener' : undefined}
+                  class:list={[
+                    'inline-flex items-center gap-2 rounded-btn px-5.5 text-body',
+                    i === 0
+                      ? 'bg-accent py-3.5 font-bold text-bg hover:bg-accent-hover hover:text-bg'
+                      : 'border border-line-strong py-[13px] text-fg hover:border-muted hover:text-fg',
+                  ]}
+                >
+                  {link.label}
+                  {link.external && <span aria-hidden="true">↗</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+
+    <dl class="flex flex-col rounded-panel border border-line bg-surface px-5 py-2 text-body">
+      {
+        facts.map((f) => (
+          <div class="flex gap-4 border-b border-line py-3 last:border-b-0">
+            <dt class="w-10 shrink-0 text-small leading-6 text-muted">{f.term}</dt>
+            <dd class="min-w-0 text-soft">{f.desc}</dd>
+          </div>
+        ))
+      }
+      {
+        d.tags.length > 0 && (
+          <div class="flex gap-4 py-3">
+            <dt class="w-10 shrink-0 text-small leading-7 text-muted">技術</dt>
+            <dd class="min-w-0">
+              <ul class="flex flex-wrap gap-1.5">
+                {d.tags.map((tag) => (
+                  <li class="rounded-btn border border-line px-2 py-0.5 text-label text-soft wrap-anywhere">{tag}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        )
+      }
+    </dl>
+  </div>
+
+  {
+    jobs.length > 0 && (
+      <section aria-labelledby="job-fit-heading" class="flex flex-col gap-3">
+        <h2 id="job-fit-heading" class="text-small font-medium text-muted">
+          對應職缺要求
+        </h2>
+        <ul class="grid gap-x-10 gap-y-2 text-body text-soft md:grid-cols-2">
+          {jobs.map((job) => (
+            <li class="flex gap-3">
+              <span aria-hidden="true" class="mt-2.5 size-1.5 shrink-0 rounded-full bg-line-strong" />
+              <span class="min-w-0">{job}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
 </header>

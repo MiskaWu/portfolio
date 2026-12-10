@@ -1,5 +1,318 @@
 ---
-// 空殼（階段 0）。realtime-arcade 架構圖，由 Session C 用 SVG 手畫。
+// realtime-arcade 架構圖（brief 5.1）。inline SVG 手畫、零 JS、文字可選取。
+// 寬螢幕（lg 以上）畫橫向版，窄螢幕畫直式版，用 CSS 切換；兩版的文字都來自下面同一份資料，改字只改這裡。
+// 圖上出現的版本號與數值（PixiJS v8、20 Hz、sha256、PostgreSQL 18）照 brief 5.1。
+
+const text = {
+  client: { eyebrow: 'CLIENT · 瀏覽器', tech: 'TypeScript + Vite + PixiJS v8', sub: '只演出，不決定結果' },
+  link: { proto: 'Protobuf over WebSocket', notes: ['只送「原因」不送「位置」', 'buf 檢查向後相容'] },
+  boundary: '結果由伺服器決定，client 只演出',
+  server: { eyebrow: 'SERVER', title: 'Go 模組化單體' },
+  cells: [
+    { title: 'goroutine', latin: true, lines: ['每房一個'] },
+    { title: '20 Hz', latin: true, lines: ['確定性模擬', '伺服器權威'] },
+    { title: '狀態雜湊', latin: false, lines: ['每秒對帳一次', '不符以快照修復'] },
+    { title: 'sha256(seed)', latin: true, lines: ['開局承諾種子', '局終公開可驗牌'] },
+  ],
+  gm: { title: 'GM 後台', lines: ['雙人核准', '雜湊稽核'] },
+  bot: { title: 'Bot', sub: 'Go 與 Python' },
+  ledger: { eyebrow: 'LEDGER', title: '積分帳本', sub: '複式記帳 · 只增不改 · 冪等', points: ['只用遊戲內積分', '不儲值、不兌換'] },
+  store: 'pgx + sqlc',
+  db: { eyebrow: 'DATABASE', tech: 'PostgreSQL 18' },
+};
+
+const desc =
+  `由上到下分層。Client（瀏覽器，${text.client.tech}）只演出，不決定結果；` +
+  `和伺服器之間走 ${text.link.proto}，只送「原因」不送「位置」，用 buf 檢查向後相容。` +
+  `虛線以下是伺服器端，結果由伺服器決定：${text.server.title}，每房一個 goroutine，伺服器權威 20 Hz 確定性模擬，` +
+  `每秒狀態雜湊對帳、不符以快照修復，開局下發 sha256(seed)、局終公開 seed 可自行驗牌。` +
+  `伺服器旁接 GM 後台（雙人核准、雜湊稽核）與 Go、Python bot。` +
+  `伺服器寫入積分帳本（複式記帳、只增不改、冪等；只用遊戲內積分，不儲值、不兌換），帳本經 ${text.store} 存進 PostgreSQL 18。`;
+
+// 橫向版的四格位置（x）；直式版是 2×2。
+const wideCellX = [24, 195, 366, 537];
+const tallCell = [
+  { x: 16, y: 282 },
+  { x: 155, y: 282 },
+  { x: 16, y: 374 },
+  { x: 155, y: 374 },
+];
 ---
 
-<figure data-shell class="rounded-card border border-line bg-surface p-7 text-muted">架構圖待實作</figure>
+<figure class="flex flex-col gap-5 rounded-card border border-line bg-surface p-5 md:p-7">
+  <figcaption class="flex flex-col gap-1">
+    <h2 class="text-small font-medium text-muted">系統架構</h2>
+    <p class="text-body text-soft">虛線以下是伺服器端，結果都在這裡決定；client 只演出。</p>
+  </figcaption>
+
+  <!-- 橫向版：lg 以上 -->
+  <svg
+    class="arch hidden h-auto w-full lg:block"
+    viewBox="0 0 1000 656"
+    role="img"
+    aria-labelledby="arcade-arch-wide-title arcade-arch-wide-desc"
+  >
+    <title id="arcade-arch-wide-title">realtime-arcade 系統架構圖</title>
+    <desc id="arcade-arch-wide-desc">{desc}</desc>
+    <defs>
+      <marker
+        id="arcade-arch-wide-head"
+        viewBox="0 0 10 10"
+        refX="9"
+        refY="5"
+        markerWidth="7"
+        markerHeight="7"
+        orient="auto-start-reverse"
+      >
+        <path d="M0,1 L9,5 L0,9 z" class="head"></path>
+      </marker>
+    </defs>
+
+    <!-- Client -->
+    <rect x="0.5" y="0.5" width="719" height="96" rx="10" class="box"></rect>
+    <text x="24" y="30" class="eyebrow">{text.client.eyebrow}</text>
+    <text x="24" y="58" class="tech">{text.client.tech}</text>
+    <text x="24" y="82" class="sub">{text.client.sub}</text>
+
+    <!-- 連線 -->
+    <line x1="64" y1="99" x2="64" y2="197" class="link" marker-start="url(#arcade-arch-wide-head)" marker-end="url(#arcade-arch-wide-head)"></line>
+    <text x="88" y="128" class="proto">{text.link.proto}</text>
+    <text x="88" y="150" class="note">{text.link.notes.join(' · ')}</text>
+
+    <!-- 信任邊界 -->
+    <line x1="0" y1="172" x2="1000" y2="172" class="boundary"></line>
+    <rect x="440" y="159" width="272" height="26" rx="13" class="pill"></rect>
+    <text x="576" y="177" text-anchor="middle" class="key">{text.boundary}</text>
+
+    <!-- Server -->
+    <rect x="0.5" y="200.5" width="719" height="196" rx="10" class="box"></rect>
+    <text x="24" y="230" class="eyebrow">{text.server.eyebrow}</text>
+    <text x="24" y="256" class="title">{text.server.title}</text>
+    {
+      text.cells.map((c, i) => (
+        <g>
+          <rect x={wideCellX[i]} y="272" width="159" height="100" rx="8" class="cell" />
+          <text x={wideCellX[i] + 16} y="302" class:list={['cell-title', c.latin && 'latin']}>
+            {c.title}
+          </text>
+          {c.lines.map((line, j) => (
+            <text x={wideCellX[i] + 16} y={326 + j * 20} class="sub">
+              {line}
+            </text>
+          ))}
+        </g>
+      ))
+    }
+
+    <!-- 旁邊：GM 後台與 bot -->
+    <line x1="723" y1="245" x2="777" y2="245" class="link" marker-start="url(#arcade-arch-wide-head)" marker-end="url(#arcade-arch-wide-head)"></line>
+    <rect x="780.5" y="200.5" width="219" height="90" rx="10" class="box"></rect>
+    <text x="800" y="238" class="title">{text.gm.title}</text>
+    <text x="800" y="264" class="sub">{text.gm.lines.join(' · ')}</text>
+
+    <line x1="723" y1="351" x2="777" y2="351" class="link" marker-start="url(#arcade-arch-wide-head)" marker-end="url(#arcade-arch-wide-head)"></line>
+    <rect x="780.5" y="306.5" width="219" height="90" rx="10" class="box"></rect>
+    <text x="800" y="344" class="title latin">{text.bot.title}</text>
+    <text x="800" y="370" class="sub">{text.bot.sub}</text>
+
+    <!-- 帳本 -->
+    <line x1="360" y1="399" x2="360" y2="437" class="link" marker-end="url(#arcade-arch-wide-head)"></line>
+    <rect x="0.5" y="440.5" width="719" height="96" rx="10" class="box"></rect>
+    <text x="24" y="470" class="eyebrow">{text.ledger.eyebrow}</text>
+    <text x="24" y="496" class="title">{text.ledger.title}</text>
+    <text x="24" y="520" class="sub">{text.ledger.sub}</text>
+    {
+      text.ledger.points.map((p, j) => (
+        <text x="696" y={496 + j * 24} text-anchor="end" class="note">
+          {p}
+        </text>
+      ))
+    }
+
+    <!-- 資料庫 -->
+    <line x1="360" y1="539" x2="360" y2="577" class="link" marker-end="url(#arcade-arch-wide-head)"></line>
+    <text x="376" y="563" class="note latin">{text.store}</text>
+    <rect x="0.5" y="580.5" width="719" height="72" rx="10" class="box"></rect>
+    <text x="24" y="610" class="eyebrow">{text.db.eyebrow}</text>
+    <text x="24" y="636" class="tech">{text.db.tech}</text>
+  </svg>
+
+  <!-- 直式版：lg 以下。寬 300，390px 手機上約 1:1。 -->
+  <svg
+    class="arch mx-auto block h-auto w-full max-w-90 lg:hidden"
+    viewBox="0 0 300 848"
+    role="img"
+    aria-labelledby="arcade-arch-tall-title arcade-arch-tall-desc"
+  >
+    <title id="arcade-arch-tall-title">realtime-arcade 系統架構圖</title>
+    <desc id="arcade-arch-tall-desc">{desc}</desc>
+    <defs>
+      <marker
+        id="arcade-arch-tall-head"
+        viewBox="0 0 10 10"
+        refX="9"
+        refY="5"
+        markerWidth="7"
+        markerHeight="7"
+        orient="auto-start-reverse"
+      >
+        <path d="M0,1 L9,5 L0,9 z" class="head"></path>
+      </marker>
+    </defs>
+
+    <!-- Client -->
+    <rect x="0.5" y="0.5" width="299" height="92" rx="10" class="box"></rect>
+    <text x="16" y="26" class="eyebrow">{text.client.eyebrow}</text>
+    <text x="16" y="52" class="tech tech-sm">{text.client.tech}</text>
+    <text x="16" y="76" class="sub">{text.client.sub}</text>
+
+    <!-- 連線 -->
+    <line x1="30" y1="95" x2="30" y2="213" class="link" marker-start="url(#arcade-arch-tall-head)" marker-end="url(#arcade-arch-tall-head)"></line>
+    <text x="50" y="122" class="proto proto-sm">{text.link.proto}</text>
+    {
+      text.link.notes.map((n, j) => (
+        <text x="50" y={142 + j * 18} class="note">
+          {n}
+        </text>
+      ))
+    }
+
+    <!-- 信任邊界 -->
+    <line x1="0" y1="190" x2="300" y2="190" class="boundary"></line>
+    <rect x="46" y="177" width="250" height="26" rx="13" class="pill"></rect>
+    <text x="171" y="195" text-anchor="middle" class="key key-sm">{text.boundary}</text>
+
+    <!-- Server -->
+    <rect x="0.5" y="216.5" width="299" height="260" rx="10" class="box"></rect>
+    <text x="16" y="242" class="eyebrow">{text.server.eyebrow}</text>
+    <text x="16" y="266" class="title">{text.server.title}</text>
+    {
+      text.cells.map((c, i) => (
+        <g>
+          <rect x={tallCell[i].x} y={tallCell[i].y} width="129" height="82" rx="8" class="cell" />
+          <text x={tallCell[i].x + 12} y={tallCell[i].y + 26} class:list={['cell-title cell-title-sm', c.latin && 'latin']}>
+            {c.title}
+          </text>
+          {c.lines.map((line, j) => (
+            <text x={tallCell[i].x + 12} y={tallCell[i].y + 48 + j * 18} class="sub">
+              {line}
+            </text>
+          ))}
+        </g>
+      ))
+    }
+
+    <!-- 旁邊：GM 後台與 bot（直式版放在伺服器下方，中間留給往帳本的箭頭） -->
+    <line x1="64" y1="479" x2="64" y2="499" class="link" marker-start="url(#arcade-arch-tall-head)" marker-end="url(#arcade-arch-tall-head)"></line>
+    <rect x="0.5" y="502.5" width="127" height="88" rx="10" class="box"></rect>
+    <text x="14" y="530" class="title title-sm">{text.gm.title}</text>
+    {
+      text.gm.lines.map((line, j) => (
+        <text x="14" y={552 + j * 18} class="sub">
+          {line}
+        </text>
+      ))
+    }
+
+    <line x1="236" y1="479" x2="236" y2="499" class="link" marker-start="url(#arcade-arch-tall-head)" marker-end="url(#arcade-arch-tall-head)"></line>
+    <rect x="172.5" y="502.5" width="127" height="88" rx="10" class="box"></rect>
+    <text x="186" y="530" class="title title-sm latin">{text.bot.title}</text>
+    <text x="186" y="552" class="sub">{text.bot.sub}</text>
+
+    <!-- 帳本 -->
+    <line x1="150" y1="479" x2="150" y2="611" class="link" marker-end="url(#arcade-arch-tall-head)"></line>
+    <rect x="0.5" y="614.5" width="299" height="116" rx="10" class="box"></rect>
+    <text x="16" y="640" class="eyebrow">{text.ledger.eyebrow}</text>
+    <text x="16" y="664" class="title">{text.ledger.title}</text>
+    <text x="16" y="688" class="sub">{text.ledger.sub}</text>
+    <text x="16" y="708" class="note">{text.ledger.points.join('，')}</text>
+
+    <!-- 資料庫 -->
+    <line x1="150" y1="733" x2="150" y2="771" class="link" marker-end="url(#arcade-arch-tall-head)"></line>
+    <text x="164" y="757" class="note latin">{text.store}</text>
+    <rect x="0.5" y="774.5" width="299" height="72" rx="10" class="box"></rect>
+    <text x="16" y="800" class="eyebrow">{text.db.eyebrow}</text>
+    <text x="16" y="826" class="tech">{text.db.tech}</text>
+  </svg>
+</figure>
+
+<style>
+  @reference "../../../styles/global.css";
+
+  /* SVG 的字級是使用者座標（跟著 viewBox 縮放）：橫向版約 1:1，直式版在 390px 寬約 1:1。 */
+  .arch text {
+    @apply font-sans;
+  }
+  .arch .box {
+    @apply fill-bg stroke-line-strong;
+  }
+  .arch .cell {
+    @apply fill-raised;
+  }
+  .arch .link {
+    @apply stroke-muted;
+    stroke-width: 1.5;
+  }
+  .arch .head {
+    @apply fill-muted;
+  }
+  .arch .boundary {
+    @apply stroke-accent;
+    stroke-width: 1.5;
+    stroke-dasharray: 7 6;
+  }
+  .arch .pill {
+    @apply fill-accent-tint stroke-accent;
+  }
+
+  .arch .eyebrow {
+    @apply fill-muted font-display font-medium tracking-[0.12em];
+    font-size: 12px;
+  }
+  .arch .title {
+    @apply fill-fg font-bold;
+    font-size: 17px;
+  }
+  .arch .title-sm {
+    font-size: 15px;
+  }
+  .arch .tech {
+    @apply fill-fg font-display font-bold;
+    font-size: 17px;
+  }
+  .arch .tech-sm {
+    font-size: 15px;
+  }
+  .arch .proto {
+    @apply fill-fg font-display font-bold;
+    font-size: 15px;
+  }
+  .arch .proto-sm {
+    font-size: 14px;
+  }
+  .arch .cell-title {
+    @apply fill-fg font-bold;
+    font-size: 15px;
+  }
+  .arch .cell-title-sm {
+    font-size: 14px;
+  }
+  .arch .latin {
+    @apply font-display;
+  }
+  .arch .sub {
+    @apply fill-soft;
+    font-size: 13px;
+  }
+  .arch .note {
+    @apply fill-muted;
+    font-size: 13px;
+  }
+  .arch .key {
+    @apply fill-accent font-bold;
+    font-size: 14px;
+  }
+  .arch .key-sm {
+    font-size: 13px;
+  }
+</style>

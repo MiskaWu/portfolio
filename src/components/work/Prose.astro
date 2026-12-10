@@ -1,0 +1,111 @@
+---
+// 作品正文（Markdown 的 <Content />）的排版。只用 token 色與字級，不用 typography 外掛。
+// 正文的標題請從 ## 開始：頁面的 h1 是 WorkHeader 的作品名。
+---
+
+<div class="prose">
+  <slot />
+</div>
+
+<style>
+  @reference "../../styles/global.css";
+
+  /* 長網址、長套件名在 390px 寬時要能換行，不撐出橫向捲軸。 */
+  .prose {
+    @apply max-w-168 text-body leading-[1.85] wrap-break-word text-soft;
+  }
+  .prose > :global(:first-child) {
+    @apply mt-0;
+  }
+
+  .prose :global(h2) {
+    @apply mt-14 mb-4 scroll-mt-6 text-card leading-snug font-bold text-fg;
+  }
+  .prose :global(h3) {
+    @apply mt-10 mb-3 scroll-mt-6 text-lead leading-snug font-bold text-fg;
+  }
+  .prose :global(h4) {
+    @apply mt-8 mb-2 text-body font-bold text-fg;
+  }
+  .prose :global(:is(h2, h3, h4) + *) {
+    @apply mt-0;
+  }
+
+  .prose :global(p) {
+    @apply my-4;
+  }
+  .prose :global(strong) {
+    @apply font-bold text-fg;
+  }
+
+  /* 正文裡的連結加底線：不只靠顏色區分。 */
+  .prose :global(a) {
+    @apply text-accent underline decoration-1 underline-offset-4 hover:text-accent-hover;
+  }
+
+  .prose :global(ul) {
+    @apply my-4 list-disc pl-5;
+  }
+  .prose :global(ol) {
+    @apply my-4 list-decimal pl-6;
+  }
+  .prose :global(li) {
+    @apply my-1.5 pl-1;
+  }
+  .prose :global(li::marker) {
+    @apply text-muted;
+  }
+  .prose :global(ol > li::marker) {
+    @apply font-display;
+  }
+  .prose :global(li > :is(ul, ol)) {
+    @apply my-1.5;
+  }
+  .prose :global(li > p) {
+    @apply my-1.5;
+  }
+
+  .prose :global(blockquote) {
+    @apply my-6 border-l-2 border-line-strong pl-4 text-muted;
+  }
+  .prose :global(blockquote strong) {
+    @apply text-soft;
+  }
+
+  .prose :global(hr) {
+    @apply my-12 border-line;
+  }
+
+  .prose :global(img) {
+    @apply my-6 h-auto max-w-full rounded-panel;
+  }
+
+  .prose :global(:not(pre) > code) {
+    @apply rounded-[5px] bg-raised px-1.5 py-0.5 font-mono text-[0.9em] text-fg;
+  }
+  /* Shiki 會在 pre 上寫行內背景色，這裡統一成卡片底色。 */
+  .prose :global(pre) {
+    @apply my-6 overflow-x-auto rounded-panel border border-line !bg-surface p-4 text-small leading-relaxed;
+  }
+
+  /*
+   * Markdown 產不出表格外框，所以讓表格本身當捲動框（GitHub 的 Markdown 也這樣做）：
+   * 太寬時在表格裡左右捲，不會撐出整頁的橫向捲軸。
+   * 儲存格給最小寬度：中文每個字都能斷行，不給的話短欄（例如作品名）會被長欄擠成一字一行。
+   */
+  .prose :global(table) {
+    @apply my-6 block max-w-full overflow-x-auto border-collapse text-small;
+  }
+  .prose :global(:is(th, td)) {
+    @apply min-w-20 pr-4 last:pr-0;
+  }
+  .prose :global(th) {
+    @apply border-b border-line-strong py-2 text-left align-bottom font-medium text-fg;
+  }
+  .prose :global(td) {
+    @apply border-b border-line py-2 align-top;
+  }
+  .prose :global(:is(th, td) :is(code, a)) {
+    @apply wrap-anywhere;
+  }
+</style>

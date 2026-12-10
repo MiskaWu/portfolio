@@ -1,9 +1,11 @@
 ---
-// 作品詳細頁（空殼，階段 0）。由 Session C 實作版面；每個作品檔自動產生一頁。
+// 作品詳細頁：每個作品檔（含 kind: past 的舊作）自動產生一頁。
+// 順序：WorkHeader → MetricList → 架構圖（frontmatter 有 diagram 才畫）→ 正文 → 回首頁。
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import WorkHeader from '../../components/work/WorkHeader.astro';
 import MetricList from '../../components/work/MetricList.astro';
+import Prose from '../../components/work/Prose.astro';
 import { diagrams } from '../../components/work/diagrams';
 import { getWorks, type Work } from '../../lib/works';
 
@@ -23,15 +25,25 @@ const Diagram = key ? diagrams[key] : undefined;
 if (key && !Diagram) {
   throw new Error(`${work.id}.md 的 diagram: ${key} 不在 src/components/work/diagrams/index.ts 的註冊表裡`);
 }
+const hasBody = Boolean(work.body?.trim());
+// 回到首頁上這個作品所在的區塊：舊作在「經歷」，其餘在「作品」。
+const backHref = work.data.kind === 'past' ? '/#career' : '/#works';
 ---
 
 <Base title={work.data.title} description={work.data.summary}>
-  <article>
+  <article class="flex flex-col gap-10 pb-4 md:gap-12">
     <WorkHeader work={work} />
     <MetricList metrics={work.data.metrics} variant="grid" />
     {Diagram && <Diagram />}
-    <div class="py-8">
-      <Content />
-    </div>
+    {
+      hasBody && (
+        <Prose>
+          <Content />
+        </Prose>
+      )
+    }
+    <p>
+      <a href={backHref} class="font-bold">← 回首頁</a>
+    </p>
   </article>
 </Base>

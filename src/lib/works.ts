@@ -32,8 +32,12 @@ export function visibleMetrics<T extends { value?: string | number | null }>(ite
   return items.filter((m) => isShownValue(m.value));
 }
 
-/** 把「≈50ms」「13.2h」「36 / 88」拆成大字的數字與小字的單位（設計稿的數字格樣式）。 */
+/**
+ * 把「≈50ms」「13.2h」「36 / 88」拆成大字的數字與小字的單位（設計稿的數字格樣式）。
+ * 「4/44 → 1/44」「12.6k → 5.2k」這種前後對照的值不拆，整串用大字，免得只剩第一個數字是大字。
+ */
 export function splitStatValue(value: string): { main: string; unit: string } {
+  if (value.includes('→')) return { main: value, unit: '' };
   const m = value.match(/^([^\d]*[\d.,]+)(.*)$/);
   return m ? { main: m[1], unit: m[2] } : { main: value, unit: '' };
 }

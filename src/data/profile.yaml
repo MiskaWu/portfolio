@@ -43,7 +43,7 @@
       note: 人工貼的結論，數字是下限
       work: realtime-arcade
     - value: '65' # 5.1
-      label: 教訓紀錄，一條一檔
+      label: 教訓紀錄
       work: realtime-arcade
     - value: 12.6k → 5.2k # 5.6 現職
       label: 7 個 repo 的 agent 指引 tokens

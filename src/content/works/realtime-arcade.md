@@ -55,10 +55,10 @@ metrics:
   - label: 每 tick 伺服器處理時間
     value: TBD
 links:
-  demo: https://arcade-next.miskawu.com
+  demo: https://arcade.miskawu.com
   repo: https://github.com/MiskaWu/realtime-arcade
 cover: /media/realtime-arcade-cover.jpg
-coverAlt: realtime-arcade 預備環境的大廳：上方是搶記憶體的主視覺，下方列出搶記憶體、百家樂、霓虹果園（老虎機）三款。
+coverAlt: realtime-arcade 正式站的大廳：上方是搶記憶體的主視覺，下方列出搶記憶體、百家樂、霓虹果園（老虎機）三款。
 heroNote: 三款都是試營運：已開放，正式營運前可能調整，還有門檻在補。
 # 七個主張（C1–C7）。status：complete＝證據齊，partial＝部分；講的是證據完整度，不是上線狀態。
 claims:
@@ -67,11 +67,11 @@ claims:
     evidence: 三種玩法都能玩：搶記憶體（四人同房、捕魚機式即時射擊）、百家樂（共用牌桌）、霓虹果園（老虎機）。
     links:
       - label: 搶記憶體
-        href: https://arcade-next.miskawu.com/memory-rush/
+        href: https://arcade.miskawu.com/memory-rush/
       - label: 百家樂
-        href: https://arcade-next.miskawu.com/baccarat/
+        href: https://arcade.miskawu.com/baccarat/
       - label: 霓虹果園
-        href: https://arcade-next.miskawu.com/slots/
+        href: https://arcade.miskawu.com/slots/
     status: complete
     missing: 每款還有 7～8 項門檻在補，所以標試營運。
   - id: C2
@@ -79,7 +79,7 @@ claims:
     evidence: 打完一局搶記憶體，按「我要驗牌」，瀏覽器用公開種子自己重算每一筆。百家樂數學複核通過；演練時 bot 與伺服器逐筆對帳。
     links:
       - label: 去驗牌
-        href: https://arcade-next.miskawu.com/memory-rush/
+        href: https://arcade.miskawu.com/memory-rush/
       - label: 百家樂數學複核
         href: https://github.com/MiskaWu/realtime-arcade/tree/main/games/baccarat/docs/math-review
     status: partial
@@ -136,17 +136,17 @@ claims:
     status: partial
     missing: 觀點文目前只有大綱（進行中）。
 breakIt:
-  intro: 給想深挖的工程師。三款都在預備站，不用登入。
+  intro: 給想深挖的工程師。三款都在正式站，不用登入。
   steps:
     - title: 搶記憶體
       text: 打一局，局終按「我要驗牌」，看瀏覽器用公開種子重算的結果是否全部吻合。
-      href: https://arcade-next.miskawu.com/memory-rush/
+      href: https://arcade.miskawu.com/memory-rush/
     - title: 百家樂
       text: 同一桌多開幾個分頁下注，看牌面與結算是否一致；發牌途中重新整理，看那一局有沒有消失。
-      href: https://arcade-next.miskawu.com/baccarat/
+      href: https://arcade.miskawu.com/baccarat/
     - title: 老虎機
       text: 轉幾局後重新整理，看餘額對不對得上；連點轉動，看同一局有沒有結算兩次。
-      href: https://arcade-next.miskawu.com/slots/
+      href: https://arcade.miskawu.com/slots/
     - title: 找證據
       text: 被擋下的 PR 與審查結論逐筆列在結果檔。
       href: https://github.com/MiskaWu/realtime-arcade/blob/main/docs/results/gate-stats.json

@@ -96,6 +96,8 @@ claims:
     title: 懂整門生意
     evidence: 營運後台：三款並排看押注、派彩、RTP 與容許範圍（目前為示範資料）。GM 後台：四種角色 × 九個動作的權限表、雙人核准、雜湊串起的稽核。
     links:
+      - label: 營運後台（示範資料）
+        href: https://arcade-next.miskawu.com/backoffice/
       - label: GM 權限表
         href: https://github.com/MiskaWu/realtime-arcade/blob/main/platform/gm/README.md
     status: partial

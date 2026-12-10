@@ -1,0 +1,70 @@
+# 首頁用到的個人資料與數字。每個數字都要能在 brief 第 5 節找到出處（出處寫在行尾註解）。
+# value 寫 TBD 或留空時，那一格自動不顯示。
+- id: site
+  name: 吳博寰
+  nameEn: Miska Wu
+  title: 資深遊戲後端工程師（Go）
+  headline:
+    - 高併發遊戲後端，
+    - 用 AI 多 agent 從零做到上線。
+  lead: 18 年遊戲業，2015 年從客戶端轉後端。AI 寫的程式，靠測試、靜態檢查和規則把關。
+  description: 18 年遊戲業的 Go 後端工程師，用 AI 帶多個 agent，把高併發遊戲從零做到上線。
+  email: miskawu@gmail.com
+  github: https://github.com/MiskaWu
+  resume: /resume.pdf
+  demo: https://arcade-next.miskawu.com
+  location: 台北／新北
+
+  heroStats:
+    - value: ≈50ms # 5.6 動物聯萌
+      label: 線上手遊 P95（原 200–300ms），機器 3–4 台減到 1–2 台
+      work: dongwu-lianmeng
+    - value: −70% # 5.6 摩鉅科技
+      label: 4 個 EKS 叢集併成 1 個，雲端成本約省 70%
+      work: moju
+    - value: 13.2h # 5.1 AI 流程數字
+      label: 即時多人遊戲：規格到第一個可玩版本
+      work: realtime-arcade
+    - value: 36 / 88 # 5.1 AI 流程數字
+      label: AI 開的 PR 被 CI 或審查擋下
+      note: 數字是上限
+      work: realtime-arcade
+
+  aiStats:
+    - value: 13.2 / 34.9 / 36.6h # 5.1
+      label: 規格到第一個可玩版本：搶記憶體、百家樂、老虎機
+      work: realtime-arcade
+    - value: 36 / 88 # 5.1
+      label: PR 被 CI 或審查擋下，合併 63 個
+      note: CI 失敗含環境造成的，數字是上限
+      work: realtime-arcade
+    - value: 25 / 44 # 5.1
+      label: 審查輪不通過
+      note: 人工貼的結論，數字是下限
+      work: realtime-arcade
+    - value: '65' # 5.1
+      label: 教訓紀錄，一條一檔
+      work: realtime-arcade
+    - value: 12.6k → 5.2k # 5.6 現職
+      label: 7 個 repo 的 agent 指引 tokens
+      work: panshi
+    - value: 4 → 35 # 5.6 現職
+      label: 實際在跑的端到端測試（共 47 支），留下的修到通過並用變異測試確認
+      work: panshi
+
+  # 名稱要和作品 tags 的寫法完全一樣才會配對到；沒有作品用到的技能不會顯示。
+  skills:
+    - group: 後端
+      items: [Go, Python, C++, C#, Rust]
+    - group: 即時與同步
+      items: [WebSocket, Protobuf, 伺服器權威, 確定性模擬, 狀態雜湊對帳]
+    - group: 資料
+      items: [PostgreSQL, 積分帳本, 快取]
+    - group: 效能與可觀測性
+      items: [鏈路追蹤, 壓測, Grafana, Prometheus]
+    - group: 雲端與部署
+      items: [AWS, Kubernetes, Docker, OpenTofu, Pulumi, GitHub Actions, Jenkins, Blue-Green]
+    - group: 前端與引擎
+      items: [TypeScript, PixiJS, WebAssembly, Unity, Godot]
+    - group: AI 開發
+      items: [Claude Code, 多 agent 並行, RAG]

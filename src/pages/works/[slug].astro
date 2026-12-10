@@ -1,0 +1,37 @@
+---
+// 作品詳細頁（空殼，階段 0）。由 Session C 實作版面；每個作品檔自動產生一頁。
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import WorkHeader from '../../components/work/WorkHeader.astro';
+import MetricList from '../../components/work/MetricList.astro';
+import { diagrams } from '../../components/work/diagrams';
+import { getWorks, type Work } from '../../lib/works';
+
+export async function getStaticPaths() {
+  const works = await getWorks();
+  return works.map((work) => ({ params: { slug: work.id }, props: { work } }));
+}
+
+interface Props {
+  work: Work;
+}
+
+const { work } = Astro.props;
+const { Content } = await render(work);
+const key = work.data.diagram;
+const Diagram = key ? diagrams[key] : undefined;
+if (key && !Diagram) {
+  throw new Error(`${work.id}.md 的 diagram: ${key} 不在 src/components/work/diagrams/index.ts 的註冊表裡`);
+}
+---
+
+<Base title={work.data.title} description={work.data.summary}>
+  <article>
+    <WorkHeader work={work} />
+    <MetricList metrics={work.data.metrics} variant="grid" />
+    {Diagram && <Diagram />}
+    <div class="py-8">
+      <Content />
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,4 @@
+# 只放行這兩個套件的安裝腳本：Astro（esbuild）與 wrangler（workerd）需要。
+allowBuilds:
+  esbuild: true
+  workerd: true

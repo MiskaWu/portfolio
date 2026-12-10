@@ -1,0 +1,31 @@
+---
+// 頁首：姓名與導覽（照設計稿）。階段 0 凍結。
+import { getProfile } from '../../lib/profile';
+
+const p = await getProfile();
+const nav = [
+  { href: '/#works', label: '作品' },
+  { href: '/#career', label: '經歷' },
+  { href: p.github, label: 'GitHub' },
+  { href: `mailto:${p.email}`, label: '聯絡' },
+];
+---
+
+<header class="flex flex-wrap items-center justify-between gap-4 py-7">
+  <a href="/" class="text-lg font-bold text-fg hover:text-fg">
+    {p.name} <span class="font-medium text-muted">{p.nameEn}</span>
+  </a>
+  <nav aria-label="主選單">
+    <ul class="flex flex-wrap gap-x-6 gap-y-2 text-body">
+      {
+        nav.map((item) => (
+          <li>
+            <a href={item.href} class="text-soft hover:text-fg">
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>

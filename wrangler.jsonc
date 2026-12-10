@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // 名稱要和 Cloudflare 後台的 Worker 名稱一致，Workers Builds 才會部署到同一個 Worker。
+  "name": "portfolio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

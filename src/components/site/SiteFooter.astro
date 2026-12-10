@@ -1,0 +1,26 @@
+---
+// 頁尾＝brief 第 3 節的「聯絡」區：Email、GitHub、履歷 PDF（檔案還沒放就不顯示）。階段 0 凍結。
+import { getProfile } from '../../lib/profile';
+
+const p = await getProfile();
+---
+
+<footer
+  id="contact"
+  aria-labelledby="contact-heading"
+  class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8 pb-12 text-small text-muted"
+>
+  <h2 id="contact-heading" class="sr-only">聯絡</h2>
+  <ul class="flex flex-wrap gap-x-6 gap-y-2">
+    <li><a href={`mailto:${p.email}`}>{p.email}</a></li>
+    <li><a href={p.github}>GitHub</a></li>
+    {
+      p.resume && (
+        <li>
+          <a href={p.resume}>履歷 PDF</a>
+        </li>
+      )
+    }
+  </ul>
+  <p>{p.location}</p>
+</footer>

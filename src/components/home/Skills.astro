@@ -1,0 +1,16 @@
+---
+// 空殼（階段 0）。介面見 src/components/README.md，由 Session B 實作。
+import type { SkillGroup } from '../../lib/profile';
+import type { Work } from '../../lib/works';
+
+interface Props {
+  skills: SkillGroup[];
+  works: Work[];
+}
+
+const { skills } = Astro.props;
+---
+
+<section id="skills" aria-label="技能" data-shell class="py-12">
+  <p class="text-muted">技能（{skills.length} 組）待實作</p>
+</section>

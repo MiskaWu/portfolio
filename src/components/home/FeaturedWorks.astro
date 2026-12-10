@@ -1,0 +1,14 @@
+---
+// 空殼（階段 0）。介面見 src/components/README.md，由 Session B 實作。
+import type { Work } from '../../lib/works';
+
+interface Props {
+  works: Work[];
+}
+
+const { works } = Astro.props;
+---
+
+<section id="works" aria-label="主打作品" data-shell class="py-12">
+  <p class="text-muted">主打作品（{works.length} 件）待實作</p>
+</section>

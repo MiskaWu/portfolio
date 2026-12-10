@@ -1,0 +1,74 @@
+---
+// 所有頁面的外框：字型、meta、深色主題、頁首與頁尾（頁尾就是 brief 的「聯絡」區）。階段 0 凍結。
+import '../styles/global.css';
+import SiteHeader from '../components/site/SiteHeader.astro';
+import SiteFooter from '../components/site/SiteFooter.astro';
+import { getProfile } from '../lib/profile';
+
+interface Props {
+  /** 分頁標題，例如作品名；首頁不給。 */
+  title?: string;
+  description?: string;
+  /** 之後加英文版用 'en'。 */
+  lang?: string;
+}
+
+const profile = await getProfile();
+const { title, description = profile.description, lang = 'zh-Hant' } = Astro.props;
+const siteName = `${profile.name} ${profile.nameEn}`;
+const fullTitle = title ? `${title}｜${siteName}` : `${siteName}｜${profile.title}`;
+
+// 字型不擋首次繪製：先用系統字，載完再換。
+const fontsHref =
+  'https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap';
+
+// Cloudflare Web Analytics：建置環境有設 PUBLIC_CF_BEACON_TOKEN 才會載入，拿掉變數就關掉。
+const beaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0e1116" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="zh_TW" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={fontsHref} media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href={fontsHref} /></noscript>
+    <slot name="head" />
+  </head>
+  <body class="min-h-dvh bg-bg font-sans text-fg antialiased">
+    <a
+      href="#main"
+      class="sr-only rounded-btn bg-accent px-4 py-2 font-bold text-bg focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50"
+      >跳到主要內容</a
+    >
+    <div class="mx-auto max-w-page px-6">
+      <SiteHeader />
+      <main id="main">
+        <slot />
+      </main>
+      <SiteFooter />
+    </div>
+    {
+      beaconToken && (
+        <script
+          is:inline
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: beaconToken })}
+        />
+      )
+    }
+  </body>
+</html>

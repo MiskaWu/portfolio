@@ -1,0 +1,19 @@
+---
+// 空殼（階段 0）。介面見 src/components/README.md，由 Session D 實作。
+interface Props {
+  /** 站內圖片路徑；沒給或檔案不存在時畫佔位框。 */
+  src?: string;
+  alt: string;
+  /** 佔位框裡的字，例如「搶記憶體 遊戲畫面」。 */
+  placeholder: string;
+  /** video = 16:9；fill = 填滿父元素（主打卡左側）。 */
+  aspect?: 'video' | 'fill';
+  class?: string;
+}
+
+const { placeholder, class: className } = Astro.props;
+---
+
+<div data-shell class:list={['flex aspect-video items-center justify-center bg-raised text-small text-faint', className]}>
+  {placeholder}
+</div>

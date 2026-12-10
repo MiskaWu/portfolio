@@ -1,0 +1,15 @@
+---
+// 空殼（階段 0）。介面見 src/components/README.md，由 Session B 實作。
+import type { Profile } from '../../lib/profile';
+
+interface Props {
+  profile: Profile;
+}
+
+const { profile } = Astro.props;
+---
+
+<section data-shell class="py-16">
+  <p class="text-accent">{profile.title}</p>
+  <h1 class="text-hero font-bold">{profile.headline.join('')}</h1>
+</section>

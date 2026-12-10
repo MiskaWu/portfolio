@@ -1,0 +1,41 @@
+/*
+ * 設計 token，取自 portfolio-design.html（Claude Design 稿）。階段 0 凍結。
+ * 只用這裡的顏色：Tailwind 預設色票已清空，寫 text-gray-400 之類會沒有效果。
+ */
+@theme {
+  --color-*: initial;
+  --color-bg: #0e1116; /* 頁面底色 */
+  --color-surface: #13181f; /* 卡片、數字格 */
+  --color-raised: #1b222b; /* 佔位框、一般膠囊底 */
+  --color-line: #232a33; /* 卡片框線、分隔線 */
+  --color-line-strong: #39414d; /* 次要按鈕框線 */
+  --color-fg: #e8eaed; /* 主要文字 */
+  --color-soft: #c9ced6; /* 導覽、條列、次要文字 */
+  --color-muted: #9aa3ae; /* 說明文字、年份 */
+  --color-faint: #6b7480; /* 只用在佔位框文字，對比不足，不可當內文 */
+  --color-accent: #f5a524; /* 唯一強調色：主按鈕、連結、標記 */
+  --color-accent-hover: #ffc15c;
+  --color-accent-tint: #2a2112; /* 強調色膠囊的底 */
+
+  --font-sans: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'PingFang TC', sans-serif;
+  --font-display: 'Space Grotesk', 'Noto Sans TC', -apple-system, 'PingFang TC', sans-serif; /* 數字、英文作品名 */
+
+  /* 字級：用途命名，數值照設計稿 */
+  --text-label: 0.8125rem; /* 13px 膠囊 */
+  --text-small: 0.875rem; /* 14px 數字格說明、頁尾 */
+  --text-body: 0.9375rem; /* 15px 卡片內文、導覽 */
+  --text-lead: 1.1875rem; /* 19px Hero 副標 */
+  --text-lead--line-height: 1.6;
+  --text-card: 1.375rem; /* 22px 小卡標題 */
+  --text-section: 1.75rem; /* 28px 區塊標題 */
+  --text-feature: 1.875rem; /* 30px 主打卡標題 */
+  --text-stat: 2rem; /* 32px 數字格大字 */
+  --text-hero: clamp(2.25rem, 5vw, 3.75rem); /* 36–60px Hero 大標 */
+  --text-hero--line-height: 1.2;
+
+  --radius-btn: 8px;
+  --radius-panel: 12px; /* 數字格外框 */
+  --radius-card: 16px;
+
+  --container-page: 70rem; /* 1120px 內容寬度 */
+}

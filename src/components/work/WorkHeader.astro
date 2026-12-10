@@ -1,0 +1,15 @@
+---
+// 空殼（階段 0）。介面見 src/components/README.md，由 Session C 實作。
+import type { Work } from '../../lib/works';
+
+interface Props {
+  work: Work;
+}
+
+const { work } = Astro.props;
+---
+
+<header data-shell class="py-10">
+  <h1 class="font-display text-hero font-bold">{work.data.title}</h1>
+  <p class="text-lead text-muted">{work.data.summary}</p>
+</header>

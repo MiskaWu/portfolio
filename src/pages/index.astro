@@ -1,0 +1,30 @@
+---
+// 首頁：照 brief 第 3 節的順序排區塊（聯絡區是 Base 的頁尾）。階段 0 凍結。
+import Base from '../layouts/Base.astro';
+import Hero from '../components/home/Hero.astro';
+import FeaturedWorks from '../components/home/FeaturedWorks.astro';
+import OtherWorks from '../components/home/OtherWorks.astro';
+import CareerTimeline from '../components/home/CareerTimeline.astro';
+import AiWorkflow from '../components/ai/AiWorkflow.astro';
+import Skills from '../components/home/Skills.astro';
+import { getProfile } from '../lib/profile';
+import { getAiShowcase, getCareerWorks, getFeaturedWorks, getOtherWorks, getWorks } from '../lib/works';
+
+const [profile, all, featured, others, career, showcase] = await Promise.all([
+  getProfile(),
+  getWorks(),
+  getFeaturedWorks(),
+  getOtherWorks(),
+  getCareerWorks(),
+  getAiShowcase(),
+]);
+---
+
+<Base>
+  <Hero profile={profile} />
+  <FeaturedWorks works={featured} />
+  <OtherWorks works={others} />
+  <CareerTimeline works={career} />
+  <AiWorkflow profile={profile} showcase={showcase} />
+  <Skills skills={profile.skills} works={all} />
+</Base>

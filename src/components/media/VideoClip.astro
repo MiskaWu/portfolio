@@ -1,0 +1,16 @@
+---
+// 空殼（階段 0）。介面見 src/components/README.md，由 Session D 實作。
+interface Props {
+  /** 站內影片路徑，例如 /media/hd2d-highlight-15s.mp4 */
+  src: string;
+  /** 封面圖；省流量或減少動態時只顯示這張。 */
+  poster?: string;
+  /** 影片在講什麼，給螢幕閱讀器。 */
+  label: string;
+  class?: string;
+}
+
+const { label, class: className } = Astro.props;
+---
+
+<div data-shell class:list={['aspect-video bg-raised', className]} role="img" aria-label={label}></div>

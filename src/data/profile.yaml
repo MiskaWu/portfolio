@@ -31,8 +31,8 @@
       work: realtime-arcade
 
   aiStats:
-    - value: 13.2 / 34.9 / 36.6h # 5.1
-      label: 規格到第一個可玩版本：搶記憶體、百家樂、老虎機
+    - value: 13.2h # 5.1
+      label: 規格到第一個可玩版本：搶記憶體（百家樂 34.9h、老虎機 36.6h）
       work: realtime-arcade
     - value: 36 / 88 # 5.1
       label: PR 被 CI 或審查擋下，合併 63 個

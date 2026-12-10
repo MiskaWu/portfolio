@@ -34,12 +34,16 @@ export function visibleMetrics<T extends { value?: string | number | null }>(ite
 
 /**
  * 把「≈50ms」「13.2h」「36 / 88」拆成大字的數字與小字的單位（設計稿的數字格樣式）。
- * 「4/44 → 1/44」「12.6k → 5.2k」這種前後對照的值不拆，整串用大字，免得只剩第一個數字是大字。
+ * 只在後半段是純單位（ms、h、%、 台）或單一分母（/ 88）時拆；「4/44 → 1/44」「1–2 台」「12.6k → 5.2k」
+ * 這種對照或範圍值整串用大字，免得只剩第一個數字是大字。
  */
 export function splitStatValue(value: string): { main: string; unit: string } {
-  if (value.includes('→')) return { main: value, unit: '' };
   const m = value.match(/^([^\d]*[\d.,]+)(.*)$/);
-  return m ? { main: m[1], unit: m[2] } : { main: value, unit: '' };
+  if (!m) return { main: value, unit: '' };
+  const [, main, unit] = m;
+  const isPlainUnit = !/\d/.test(unit);
+  const isDenominator = /^\s*\/\s*[\d.,]+\s*\D{0,4}$/.test(unit);
+  return isPlainUnit || isDenominator ? { main, unit } : { main: value, unit: '' };
 }
 
 export function workUrl(work: Work | string): string {

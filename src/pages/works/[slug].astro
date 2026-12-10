@@ -1,6 +1,7 @@
 ---
 // 作品詳細頁：每個作品檔（含 kind: past 的舊作）自動產生一頁。
-// 順序：WorkHeader → 數字格（StatGrid）→ 主張卡 → 試著弄斷它 → 架構圖 → 正文 → 已知限制與聲明 → 回首頁。
+// 順序：WorkHeader → 數字格（StatGrid）→ 主張卡 → 試著弄斷它 → 已知限制與聲明 → 架構圖 → 正文 → 回首頁。
+// 已知限制緊接在「試著弄斷它」後面：想找弱點的工程師不用捲到頁底。
 // 主張卡、試著弄斷它、已知限制、聲明與架構圖都是作品檔有填才畫；舊作通常只有頁首、數字與正文。
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
@@ -40,6 +41,7 @@ const backHref = work.data.kind === 'past' ? '/#career' : '/#works';
     <StatGrid stats={work.data.metrics} label="重點數字" />
     <ClaimCards claims={work.data.claims} />
     {work.data.breakIt && <BreakIt breakIt={work.data.breakIt} />}
+    <Limitations limitations={work.data.limitations} notice={work.data.notice} />
     {Diagram && <Diagram />}
     {
       hasBody && (
@@ -48,7 +50,6 @@ const backHref = work.data.kind === 'past' ? '/#career' : '/#works';
         </Prose>
       )
     }
-    <Limitations limitations={work.data.limitations} notice={work.data.notice} />
     <p>
       <a href={backHref} class="font-bold">← 回首頁</a>
     </p>

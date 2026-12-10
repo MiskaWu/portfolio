@@ -50,7 +50,7 @@
 | `work/` | `Limitations` | `{ limitations; notice? }` | 頁尾的已知限制與強調框，兩者都沒有就不畫。 |
 | `work/diagrams/` | `index.ts`、`ArcadeArchitecture` | — | 架構圖註冊表；作品 frontmatter 的 `diagram` 對到這裡，代號不存在時建置失敗。 |
 
-作品詳細頁是 `src/pages/works/[slug].astro`：`WorkHeader` → `StatGrid`（metrics）→ `ClaimCards` → `BreakIt` → 架構圖 → 正文 → `Limitations` → 回首頁；除了頁首與正文，都是作品檔有填才畫。
+作品詳細頁是 `src/pages/works/[slug].astro`：`WorkHeader` → `StatGrid`（metrics）→ `ClaimCards` → `BreakIt` → `Limitations` → 架構圖 → 正文 → 回首頁；除了頁首與正文，都是作品檔有填才畫。
 
 ## 作品檔約定
 

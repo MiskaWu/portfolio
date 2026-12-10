@@ -98,6 +98,8 @@ claims:
     links:
       - label: 營運後台（示範資料）
         href: https://arcade-next.miskawu.com/backoffice/
+      - label: GM 後台（示範資料）
+        href: https://arcade-next.miskawu.com/gm/
       - label: GM 權限表
         href: https://github.com/MiskaWu/realtime-arcade/blob/main/platform/gm/README.md
     status: partial

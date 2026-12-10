@@ -26,20 +26,20 @@
       label: 即時多人遊戲：規格到第一個可玩版本
       note: 時間差，不是工時
       work: realtime-arcade
-    - value: 36 / 88 # 5.1 AI 流程數字
+    - value: 50 / 139 # realtime-arcade README（現查 2026-12-11 02:42）；brief 5.1 寫的是 12-09 的 36 / 88
       label: AI 開的 PR 被 CI 或審查擋下
       note: 數字是上限
       work: realtime-arcade
 
-  # 13.2h 與 36 / 88 已經在首屏（heroStats）：AI 區排在主打作品正下方，再列一次就是同一屏內重複，所以不放。
+  # 13.2h 與 50 / 139 已經在首屏（heroStats）：AI 區排在主打作品正下方，再列一次就是同一屏內重複，所以不放。
   aiStats:
-    - value: 25 / 44 # 5.1
+    - value: 25 / 45 # realtime-arcade README（現查 2026-12-11 02:42）
       label: 審查輪不通過
       note: 人工貼的結論，數字是下限
       work: realtime-arcade
-    - value: '65' # 5.1，照 realtime-arcade README 數字表（2026-12-09 快照）；作品檔 metrics 也有一處，兩處要一致
+    - value: '81' # realtime-arcade README 數字表（現查 2026-12-11 02:42）；作品檔 metrics 也有一處，兩處要一致
       label: 教訓紀錄
-      note: 截至 2026/12/09，README 數字表
+      note: 截至 2026/12/11，README 數字表
       work: realtime-arcade
     - value: 12.6k → 5.2k # 5.6 現職
       label: 7 個 repo 的 agent 指引 tokens

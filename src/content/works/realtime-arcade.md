@@ -36,17 +36,17 @@ metrics:
   - label: 規格第一次提交到可玩版本：搶記憶體
     value: 13.2 小時
     note: 百家樂 34.9、老虎機 36.6 小時；是時間差，不是工時
-  - label: PR 被 CI 或審查擋下（合併 63 個）
-    value: 36 / 88
-    note: 最多 36 個：CI 失敗含環境造成的，審查是人工貼的結論
-  # 教訓與裁決的筆數照 realtime-arcade README 的數字表（brief 5.1「照 README」）：那張表是 2026-12-09 23:38 的快照，
-  # 和 88／63、44／25 同一次。資料夾裡的檔案之後還會增加，要更新就先更新 README 的表，這裡跟著改。
+  - label: PR 被 CI 或審查擋下（合併 106 個）
+    value: 50 / 139
+    note: 上限：CI 紅 38 個（17 個當時 main 本身也紅）、審查不通過 15 個
+  # PR、審查輪、教訓與裁決的數字都照 realtime-arcade README 的數字表（brief 5.1「照 README」），
+  # 同一次現查：台北 2026-12-11 02:42（README PR #168）。之後還會增加，要更新就先更新 README 的表，這裡跟著改。
   - label: 教訓紀錄，盡量補成自動檢查
-    value: 65 筆
-    note: 截至 2026/12/09，README 數字表
+    value: 81 筆
+    note: 截至 2026/12/11，README 數字表
   - label: 裁決紀錄：選項、理由、怎麼復原
-    value: 24 筆
-    note: 截至 2026/12/09，README 數字表
+    value: 31 筆
+    note: 截至 2026/12/11，README 數字表
   # 效能：壓測完成後填入，只放雲端實機的數字。值是 TBD 時畫面不顯示。
   - label: 單機同時連線數
     value: TBD

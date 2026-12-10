@@ -1,7 +1,9 @@
 ---
-// 空殼（階段 0）。介面見 src/components/README.md，由 Session B 實作；Hero 與 AiWorkflow 共用。
+// 設計稿的數字格：格子之間 1px 線、外框圓角 12。Hero 與 AiWorkflow 共用。
+// 數字一律經過 visibleMetrics（TBD、空值整格不畫），用 splitStatValue 拆成大字與小字單位。
+import { getEntry } from 'astro:content';
 import type { Stat } from '../../lib/profile';
-import { visibleMetrics } from '../../lib/works';
+import { splitStatValue, visibleMetrics, workUrl } from '../../lib/works';
 
 interface Props {
   stats: Stat[];
@@ -9,17 +11,59 @@ interface Props {
   label: string;
 }
 
-const shown = visibleMetrics(Astro.props.stats);
+const { stats, label } = Astro.props;
+
+// 有 work 的格子整格連到那個作品；作品檔還不存在時不畫連結，免得連到 404。
+const cells = await Promise.all(
+  visibleMetrics(stats).map(async (s) => {
+    const work = s.work ? await getEntry('works', s.work) : undefined;
+    if (s.work && !work) console.warn(`[StatGrid] 找不到作品 ${s.work}，「${s.value}」這格先不連結`);
+    return { ...s, ...splitStatValue(s.value), href: work && workUrl(work), workTitle: work?.data.title };
+  }),
+);
+
+// 一列最多幾格：4 格以內一列排完；更多時在 4 與 3 之間挑最後一列空位少的（6 格排 3+3，不排 5+1）。
+// 每格仍至少 200px，窄螢幕照樣自動減少欄數；一列 4 格放不下時直接跳成 2 格（2+2），不排 3+1。
+const MIN_CELL = 200;
+const emptyIn = (n: number) => (n - (cells.length % n)) % n;
+const maxCols = cells.length <= 4 ? cells.length : emptyIn(3) < emptyIn(4) ? 3 : 4;
+const share = (n: number) => `calc((100% - ${n - 1}px) / ${n} - 0.5px)`;
+const minTrack =
+  maxCols === 4 ? `clamp(${share(4)}, calc((${4 * MIN_CELL + 3}px - 100%) * 999), ${share(2)})` : share(maxCols);
+const columns = `repeat(auto-fit, minmax(max(min(${MIN_CELL}px, 100%), ${minTrack}), 1fr))`;
 ---
 
 {
-  shown.length > 0 && (
-    <ul data-shell aria-label={Astro.props.label}>
-      {shown.map((s) => (
-        <li>
-          {s.value} {s.label}
-        </li>
-      ))}
+  cells.length > 0 && (
+    <ul
+      aria-label={label}
+      style={`grid-template-columns: ${columns}`}
+      class="grid gap-px overflow-hidden rounded-panel border border-line bg-surface"
+    >
+      {cells.map((c) => {
+        // 分隔線畫在每格自己的外圈（box-shadow 溢進 1px 間隙），最後一列不滿時空位不會露出線色。
+        const Cell = c.href ? 'a' : 'div';
+        return (
+          <li class="shadow-[0_0_0_1px_var(--color-line)]">
+            <Cell
+              href={c.href}
+              class:list={[
+                'block h-full p-5.5 text-fg',
+                c.href && 'transition-colors hover:bg-raised hover:text-fg focus-visible:-outline-offset-2',
+              ]}
+            >
+              {/* 數字和單位、說明和附註之間不能有換行，否則會多出一個空白 */}
+              <span class="block font-display text-stat leading-tight font-bold wrap-break-word">
+                {c.main}{c.unit && <span class="text-body">{c.unit}</span>}
+              </span>
+              <span class="block pt-1 text-small text-muted">
+                {c.label}{c.note && <span class="text-label">（{c.note}）</span>}
+              </span>
+              {c.workTitle && <span class="sr-only">，看作品：{c.workTitle}</span>}
+            </Cell>
+          </li>
+        );
+      })}
     </ul>
   )
 }

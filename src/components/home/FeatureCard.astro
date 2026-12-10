@@ -1,14 +1,89 @@
 ---
-// 空殼（階段 0）。介面見 src/components/README.md，由 Session B 實作。
-import type { Work } from '../../lib/works';
+// 主打作品大卡：左媒體（有短片放短片，否則封面或佔位）右文字；lg 以下改成上下排。
+// 文字側依序：膠囊 → 作品名 → summary → highlights → 可見的 metrics → 連結。
+import Cover from '../media/Cover.astro';
+import VideoClip from '../media/VideoClip.astro';
+import { existingAsset } from '../../lib/assets';
+import { visibleMetrics, workUrl, type Work } from '../../lib/works';
+import MetricLine from './MetricLine.astro';
+import { outLinks } from './work-links';
 
 interface Props {
   work: Work;
 }
 
+/** 卡片上最多放幾個數字（brief：3–5 個重點數字或標籤，其餘在詳細頁）。 */
+const MAX_METRICS = 3;
+
 const { work } = Astro.props;
+const d = work.data;
+const url = workUrl(work);
+const clip = existingAsset(d.clip);
+const cover = existingAsset(d.cover);
+const shot = `${d.title} 畫面`;
+const metrics = visibleMetrics(d.metrics).slice(0, MAX_METRICS);
+const links = [...outLinks(work), { href: url, text: '詳細' }];
 ---
 
-<article data-shell class="rounded-card border border-line bg-surface p-7">
-  <h3 class="text-card">{work.data.title}</h3>
+<article class="flex flex-col overflow-hidden rounded-card border border-line bg-surface lg:flex-row">
+  {/* 格線軌道鎖成 minmax(0,1fr)：媒體自帶的長寬比不能把這一欄撐寬、蓋到右邊的文字 */}
+  <div
+    class="grid aspect-video min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] overflow-hidden bg-raised lg:aspect-auto lg:min-h-[340px] lg:flex-[1_1_460px]"
+  >
+    {
+      clip ? (
+        <VideoClip src={clip} poster={cover} label={`${d.title} 的遊戲畫面短片`} class="h-full w-full" />
+      ) : (
+        <Cover src={cover} alt={d.coverAlt ?? shot} placeholder={shot} aspect="fill" class="h-full w-full" />
+      )
+    }
+  </div>
+  <div class="flex min-w-0 flex-col gap-4.5 p-6 wrap-break-word sm:p-9 lg:flex-[1_1_420px]">
+    {
+      d.badges.length > 0 && (
+        <ul class="flex flex-wrap gap-2 text-label" aria-label="標記">
+          {d.badges.map((b, i) => (
+            <li class:list={['rounded-full px-2.5 py-1', i === 0 ? 'bg-accent-tint text-accent' : 'bg-raised text-soft']}>
+              {b}
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    <h3 class="font-display text-feature leading-tight font-bold">
+      <a href={url} class="text-fg hover:text-accent">{d.title}</a>
+    </h3>
+    <p class="text-body leading-[1.7] text-muted">{d.summary}</p>
+    {
+      d.highlights.length > 0 && (
+        <ul class="list-disc pl-5 text-body leading-[1.9] text-soft">
+          {d.highlights.map((h) => (
+            <li>{h}</li>
+          ))}
+        </ul>
+      )
+    }
+    {
+      metrics.length > 0 && (
+        <ul class="flex flex-col gap-1.5 border-t border-line pt-4.5 text-small leading-[1.6] text-soft" aria-label="重點數字">
+          {metrics.map((m) => (
+            <li>
+              <MetricLine metric={m} large />
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    <ul class="flex flex-wrap gap-x-5 gap-y-2 pt-1 text-body">
+      {
+        links.map((l, i) => (
+          <li>
+            <a href={l.href} class:list={[i === 0 ? 'font-bold' : 'text-soft hover:text-accent']}>
+              {l.text}<span class="sr-only">：{d.title}</span> <span aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 </article>

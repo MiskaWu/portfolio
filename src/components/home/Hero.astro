@@ -1,15 +1,34 @@
 ---
-// 空殼（階段 0）。介面見 src/components/README.md，由 Session B 實作。
+// Hero：職稱 → 大標（headline 一個元素一行）→ 副標 → 三個按鈕 → 數字格（heroStats）。
+// 1366×768 不捲動要看得到大標與三個按鈕：上下留白照設計稿（上 72、下 56），不要再加高。
 import type { Profile } from '../../lib/profile';
+import StatGrid from './StatGrid.astro';
 
 interface Props {
   profile: Profile;
 }
 
 const { profile } = Astro.props;
+const secondary =
+  'rounded-btn border border-line-strong px-5.5 py-3.25 text-fg transition-colors hover:border-muted hover:text-fg';
 ---
 
-<section data-shell class="py-16">
-  <p class="text-accent">{profile.title}</p>
-  <h1 class="text-hero font-bold">{profile.headline.join('')}</h1>
+<section aria-labelledby="hero-heading" class="flex flex-col gap-6 pt-18 pb-14">
+  <p class="text-body font-medium text-accent">{profile.title}</p>
+  <h1 id="hero-heading" class="max-w-[900px] text-hero font-bold">
+    {profile.headline.map((line) => <span class="block">{line}</span>)}
+  </h1>
+  <p class="max-w-[640px] text-lead text-muted">{profile.lead}</p>
+  <div class="flex flex-wrap gap-3 pt-2">
+    <a
+      href={profile.demo}
+      class="rounded-btn bg-accent px-5.5 py-3.5 font-bold text-bg transition-colors hover:bg-accent-hover hover:text-bg"
+      >試玩 realtime-arcade</a
+    >
+    <a href={profile.github} class={secondary}>GitHub</a>
+    {profile.resume && <a href={profile.resume} class={secondary}>履歷 PDF</a>}
+  </div>
+  <div class="pt-8">
+    <StatGrid stats={profile.heroStats} label="重點數字" />
+  </div>
 </section>

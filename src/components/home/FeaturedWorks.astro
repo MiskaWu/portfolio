@@ -1,6 +1,7 @@
 ---
-// 空殼（階段 0）。介面見 src/components/README.md，由 Session B 實作。
+// 主打作品：featured 的作品各一張大卡。其他作品（OtherWorks）緊接在下方，所以這裡下方只留 24px。
 import type { Work } from '../../lib/works';
+import FeatureCard from './FeatureCard.astro';
 
 interface Props {
   works: Work[];
@@ -9,6 +10,15 @@ interface Props {
 const { works } = Astro.props;
 ---
 
-<section id="works" aria-label="主打作品" data-shell class="py-12">
-  <p class="text-muted">主打作品（{works.length} 件）待實作</p>
-</section>
+{
+  works.length > 0 && (
+    <section id="works" aria-labelledby="works-heading" class="flex flex-col gap-6 pt-12 pb-6">
+      <h2 id="works-heading" class="text-section font-bold">
+        主打作品
+      </h2>
+      {works.map((work) => (
+        <FeatureCard work={work} />
+      ))}
+    </section>
+  )
+}

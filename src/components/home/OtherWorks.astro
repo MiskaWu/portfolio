@@ -1,6 +1,8 @@
 ---
-// 空殼（階段 0）。介面見 src/components/README.md，由 Session B 實作。
+// 其他作品：緊接在主打作品下方的卡片格線，不另起大標題。
+// 用 auto-fill 而不是 auto-fit：只剩一兩件時卡片維持原寬，不會被拉成整排的大卡。
 import type { Work } from '../../lib/works';
+import WorkCard from './WorkCard.astro';
 
 interface Props {
   works: Work[];
@@ -9,6 +11,16 @@ interface Props {
 const { works } = Astro.props;
 ---
 
-<section aria-label="其他作品" data-shell class="py-12">
-  <p class="text-muted">其他作品（{works.length} 件）待實作</p>
-</section>
+{
+  works.length > 0 && (
+    <section aria-label="其他作品" class="pb-12">
+      <ul class="grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-5">
+        {works.map((work) => (
+          <li class="min-w-0">
+            <WorkCard work={work} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

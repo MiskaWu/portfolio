@@ -1,14 +1,69 @@
 ---
-// 空殼（階段 0）。介面見 src/components/README.md，由 Session B 實作。
-import type { Work } from '../../lib/works';
+// 其他作品的小卡：有 cover 就上方 16:9 封面，作品名、summary、前兩個 tags 與一個可見數字、狀態、往外連結。
+// 整張可點到詳細頁：作品名連結的 ::after 蓋滿整張卡，往外連結墊高一層（z-10）放在它上面，不巢狀連結、不用 JS。
+import Cover from '../media/Cover.astro';
+import { existingAsset } from '../../lib/assets';
+import { STATUS_LABEL, visibleMetrics, workUrl, type Work } from '../../lib/works';
+import MetricLine from './MetricLine.astro';
+import { hostOf, outLinks } from './work-links';
 
 interface Props {
   work: Work;
 }
 
 const { work } = Astro.props;
+const d = work.data;
+const shot = `${d.title} 畫面`;
+const tags = d.tags.slice(0, 2);
+const metric = visibleMetrics(d.metrics)[0];
+// 狀態只標近期作品的「開發中」；舊作不標「已結束」，會被讀成遊戲停營。
+const inProgress = d.kind === 'current' && d.status === 'in-progress';
+// 小卡的網站連結直接寫主機名稱（sinshot.com →），比「網站」好認。
+const links = outLinks(work, (href) => hostOf(href) ?? '網站');
 ---
 
-<article data-shell class="rounded-card border border-line bg-surface p-7">
-  <h3 class="text-card">{work.data.title}</h3>
+<article
+  class="relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface transition-colors hover:border-line-strong"
+>
+  {d.cover && <Cover src={existingAsset(d.cover)} alt={d.coverAlt ?? shot} placeholder={shot} aspect="video" />}
+  <div class:list={['flex flex-1 flex-col gap-3 px-7 pb-7 wrap-break-word', d.cover ? 'pt-6' : 'pt-7']}>
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+      <h3 class="font-display text-card leading-tight font-bold">
+        <a href={workUrl(work)} class="text-fg after:absolute after:inset-0 after:content-[''] hover:text-accent">
+          {d.title}
+        </a>
+      </h3>
+      {
+        inProgress && (
+          <span class="rounded-full bg-raised px-2.5 py-0.5 text-label text-soft">{STATUS_LABEL['in-progress']}</span>
+        )
+      }
+    </div>
+    <p class="text-body leading-[1.7] text-muted">{d.summary}</p>
+    {
+      (tags.length > 0 || metric) && (
+        <div class="text-small leading-[1.8] text-soft">
+          {tags.length > 0 && <p>{tags.join(' · ')}</p>}
+          {metric && (
+            <p>
+              <MetricLine metric={metric} />
+            </p>
+          )}
+        </div>
+      )
+    }
+    {
+      links.length > 0 && (
+        <ul class="relative z-10 mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-1 text-body">
+          {links.map((l) => (
+            <li>
+              <a href={l.href}>
+                {l.text}<span class="sr-only">：{d.title}</span> <span aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
 </article>

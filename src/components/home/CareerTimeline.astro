@@ -1,6 +1,8 @@
 ---
-// 空殼（階段 0）。介面見 src/components/README.md，由 Session B 實作。
-import type { Work } from '../../lib/works';
+// 經歷時間軸（kind: past，由新到舊）：每列「期間｜公司 · 作品｜summary＋角色、影片」，列間 1px 線。
+// md 以上三欄（120 / 220 / 其餘），以下上下排。
+import { existingAsset } from '../../lib/assets';
+import { workUrl, type Work } from '../../lib/works';
 
 interface Props {
   works: Work[];
@@ -9,6 +11,51 @@ interface Props {
 const { works } = Astro.props;
 ---
 
-<section id="career" aria-label="經歷" data-shell class="py-12">
-  <p class="text-muted">經歷（{works.length} 件）待實作</p>
-</section>
+{
+  works.length > 0 && (
+    <section id="career" aria-labelledby="career-heading" class="flex flex-col gap-5 py-12">
+      <h2 id="career-heading" class="text-section font-bold">
+        經歷
+      </h2>
+      <ol class="border-t border-line">
+        {works.map((work) => {
+          const d = work.data;
+          const video = existingAsset(d.links.video);
+          return (
+            <li class="grid gap-x-6 gap-y-1.5 border-b border-line py-4.5 text-body wrap-break-word md:grid-cols-[120px_220px_minmax(0,1fr)]">
+              <p class="font-display text-muted">{d.period}</p>
+              {/* 一般文字流：作品名太長時在字中間換行，「·」不會單獨掛在行尾；連結靠底線辨認，不只靠顏色 */}
+              <p class="font-medium">
+                {d.company && (
+                  <span>
+                    {d.company}
+                    <span aria-hidden="true" class="mx-1 text-muted">
+                      ·
+                    </span>
+                  </span>
+                )}
+                <a
+                  href={workUrl(work)}
+                  class="text-fg underline decoration-line-strong underline-offset-4 hover:text-accent hover:decoration-accent"
+                >
+                  {d.title}
+                </a>
+              </p>
+              <div class="min-w-0">
+                <p class="text-soft">{d.summary}</p>
+                <p class="flex flex-wrap gap-x-4 pt-1 text-small text-muted">
+                  <span>{d.role}</span>
+                  {video && (
+                    <a href={video} aria-label={`${d.title} 的影片`}>
+                      影片 <span aria-hidden="true">→</span>
+                    </a>
+                  )}
+                </p>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  )
+}

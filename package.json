@@ -7,7 +7,11 @@
     "dev": "astro dev",
     "check": "astro check",
     "build": "astro check && astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "check:dist": "node scripts/check-dist.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "test:add-work": "node scripts/acceptance-add-work.mjs",
+    "lhci": "lhci autorun --config=./scripts/lighthouserc.yml"
   },
   "devEngines": {
     "runtime": {
@@ -23,6 +27,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@lhci/cli": "0.16.1",
     "typescript": "6.0.3",
     "wrangler": "4.172.1"
   },

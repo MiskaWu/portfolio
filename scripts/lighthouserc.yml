@@ -1,0 +1,18 @@
+# Lighthouse CI 設定（brief 第 8 節第 5 條：手機版 Performance ≥ 90、Accessibility ≥ 95）。
+# 執行：pnpm run lhci（先 pnpm run build）。本機要指定 Chrome 時加環境變數 CHROME_PATH。
+# 手機版是 Lighthouse 的預設（模擬手機螢幕與節流），所以這裡不另外設定 formFactor。
+ci:
+  collect:
+    staticDistDir: ./dist
+    # 0 = 不限頁數：dist 裡每一頁都跑（預設只跑前 5 頁）。works/<slug>/index.html 在第 2 層，預設深度就涵蓋。
+    maxAutodiscoverUrls: 0
+    numberOfRuns: 3
+  assert:
+    assertions:
+      # 每頁 3 次取中位數，避免單次的抖動決定結果。
+      categories:performance: [error, { minScore: 0.9, aggregationMethod: median }]
+      categories:accessibility: [error, { minScore: 0.95, aggregationMethod: median }]
+  upload:
+    # 只存本機檔案；不要用 temporary-public-storage（報告會公開上傳到 Google 的暫存空間）。
+    target: filesystem
+    outputDir: ./.lighthouseci/reports

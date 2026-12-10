@@ -59,7 +59,7 @@ badges: [博弈技術展示]       # 卡片上的膠囊，第一個用強調色�
 highlights:                  # 主打卡片的條列重點，3–5 條（可省略）
   - 第一條重點
 diagram: realtime-arcade     # 詳細頁的架構圖代號（可省略）
-aiShowcase: false            # true＝嵌進首頁「AI 開發方式」區；全站最多一個
+aiShowcase: false            # true＝嵌進首頁「AI 開發方式」區；全站最多一個；這個作品不會再出現在「其他作品」
 ---
 
 正文寫在這裡。用 `##` 分段、條列、連結都可以。
@@ -79,7 +79,7 @@ aiShowcase: false            # true＝嵌進首頁「AI 開發方式」區；全
 | `company` | 舊作必填 | `kind: past` 沒填會建置失敗。 |
 | `role` | 是 | 我的角色，例如「工程師主管（帶 2–3 人）」。 |
 | `summary` | 是 | 一句話。卡片、時間軸、詳細頁開頭與 meta description 都用它。 |
-| `tags` | 否 | 技術標籤。寫法和 `src/data/profile.yaml` 的 `skills` 一字不差（大小寫、空格都算），技能區才會顯示那項技能並連到這個作品。清單外的標籤也可以加，只是不會進技能區。 |
+| `tags` | 否 | 技術標籤。寫法和 `src/data/profile.yaml` 的 `skills` 一字不差（大小寫、空格都算），技能區才會顯示那項技能；技能連到用到它的第一個作品（`order` 小的優先）。清單外的標籤也可以加，只是不會進技能區。 |
 | `jobFit` | 否 | 對應職缺要求的編號，畫面上顯示成文字。 |
 | `metrics` | 否 | 重點數字，見下一節。 |
 | `links` | 否 | `demo`、`repo`、`video`、`site`，要是 `http(s)://` 網址或 `/` 開頭的站內路徑。只能用這四個名稱。 |

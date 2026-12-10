@@ -23,10 +23,11 @@ const secondary =
   <div class="flex flex-wrap gap-3 pt-2">
     <a
       href={profile.demo}
+      rel="noopener"
       class="rounded-btn bg-accent px-5.5 py-3.5 font-bold text-bg transition-colors hover:bg-accent-hover hover:text-bg"
-      >試玩 realtime-arcade</a
+      >試玩 realtime-arcade <span aria-hidden="true">↗</span></a
     >
-    <a href={profile.github} class={secondary}>GitHub</a>
+    <a href={profile.github} rel="noopener" class={secondary}>GitHub <span aria-hidden="true">↗</span></a>
     {
       profile.resume ? (
         <a href={profile.resume} class={secondary}>履歷 PDF</a>

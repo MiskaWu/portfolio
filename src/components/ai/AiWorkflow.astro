@@ -1,5 +1,6 @@
 ---
-// 首頁「AI 開發方式」：工作方式（brief 第 6 節最後一段）→ 數字格（profile.aiStats）→ HD-2D 例證（brief 5.5）。
+// 首頁「AI 開發方式」：工作方式（brief 第 6 節最後一段）→ HD-2D 例證（brief 5.5）→ 數字格（profile.aiStats）。
+// 首頁上排在主打作品正下方（負責人 2026-12-11 拍板），HD-2D 短片緊接在說明後面，捲過主打就看得到。
 // 數字一律來自 profile.yaml，這裡不寫任何數字。showcase 不存在時，例證那張卡整個不畫。
 import { render } from 'astro:content';
 import type { Profile } from '../../lib/profile';
@@ -38,8 +39,6 @@ const mediaLabel = shot ? (shot.coverAlt ?? `${shot.title} 短片`) : '';
     <p class="text-small leading-[1.7] text-muted">在現職以 Claude Code 帶多 agent，公司因此替整個程式團隊買了 Claude 席位。</p>
   </div>
 
-  <StatGrid stats={profile.aiStats} label="AI 開發流程的數字" />
-
   {
     showcase && shot && Content && (
       <article
@@ -65,4 +64,6 @@ const mediaLabel = shot ? (shot.coverAlt ?? `${shot.title} 短片`) : '';
       </article>
     )
   }
+
+  <StatGrid stats={profile.aiStats} label="AI 開發流程的數字" />
 </section>

@@ -1,5 +1,7 @@
 ---
-// 首頁：照 brief 第 3 節的順序排區塊（聯絡區是 Base 的頁尾）。階段 0 凍結。
+// 首頁區塊順序：首屏 → 主打作品 → AI 開發方式（HD-2D 短片）→ 其他作品 → 技能 → 經歷 → 聯絡（Base 的頁尾）。
+// 和 brief 第 3 節不同：負責人 2026-12-11 拍板把 HD-2D 所在的 AI 區提到主打正下方、經歷移到最後；
+// 主打兩張卡也因此拉開間距。順序以這裡為準。
 import Base from '../layouts/Base.astro';
 import Hero from '../components/home/Hero.astro';
 import FeaturedWorks from '../components/home/FeaturedWorks.astro';
@@ -23,8 +25,8 @@ const [profile, all, featured, others, career, showcase] = await Promise.all([
 <Base>
   <Hero profile={profile} />
   <FeaturedWorks works={featured} />
-  <OtherWorks works={others} />
-  <CareerTimeline works={career} />
   <AiWorkflow profile={profile} showcase={showcase} />
+  <OtherWorks works={others} />
   <Skills skills={profile.skills} works={all} />
+  <CareerTimeline works={career} />
 </Base>

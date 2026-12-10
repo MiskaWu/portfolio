@@ -1,6 +1,7 @@
 ---
 // 經歷時間軸（kind: past，由新到舊）：每列「期間｜公司 · 作品｜summary＋角色、影片」，列間 1px 線。
 // md 以上三欄（120 / 220 / 其餘），以下上下排。
+// 經歷是首頁最後一區，最後一列不畫底線：頁尾的頂線就是它的收尾，不會出現兩條線。
 import { existingAsset } from '../../lib/assets';
 import { workUrl, type Work } from '../../lib/works';
 
@@ -13,7 +14,7 @@ const { works } = Astro.props;
 
 {
   works.length > 0 && (
-    <section id="career" aria-labelledby="career-heading" class="flex flex-col gap-5 py-12">
+    <section id="career" aria-labelledby="career-heading" class="flex scroll-mt-6 flex-col gap-5 pt-12">
       <h2 id="career-heading" class="text-section font-bold">
         經歷
       </h2>
@@ -22,7 +23,7 @@ const { works } = Astro.props;
           const d = work.data;
           const video = existingAsset(d.links.video);
           return (
-            <li class="grid gap-x-6 gap-y-1.5 border-b border-line py-4.5 text-body wrap-break-word md:grid-cols-[120px_220px_minmax(0,1fr)]">
+            <li class="grid gap-x-6 gap-y-1.5 border-b border-line py-4.5 last:border-b-0 text-body wrap-break-word md:grid-cols-[120px_220px_minmax(0,1fr)]">
               <p class="font-display text-muted">{d.period}</p>
               {/* 只在空白與「、」換行（break-keep），名字不會斷在字中間；一個詞整段放不下才硬斷（wrap-anywhere）。
                   「·」跟著公司名，不會單獨掛在行尾；連結靠底線辨認，不只靠顏色 */}
@@ -46,8 +47,9 @@ const { works } = Astro.props;
                 <p class="text-soft">{d.summary}</p>
                 <p class="flex flex-wrap items-center gap-x-4 pt-1 text-small text-muted">
                   <span>{d.role}</span>
+                  {/* 影片連結點擊範圍 44px，負邊距讓它不撐高這一列（有影片的列和沒影片的列一樣高） */}
                   {video && (
-                    <a href={video} aria-label={`${d.title} 的影片`} class="tap">
+                    <a href={video} aria-label={`${d.title} 的影片`} class="tap -my-2.5">
                       影片 <span aria-hidden="true">→</span>
                     </a>
                   )}

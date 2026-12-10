@@ -7,7 +7,8 @@ const nav = [
   { href: '/#works', label: '作品' },
   { href: '/#career', label: '經歷' },
   { href: p.github, label: 'GitHub' },
-  { href: `mailto:${p.email}`, label: '聯絡' },
+  // 聯絡跳到頁尾：那裡看得到信箱，也有寫信的按鈕。
+  { href: '/#contact', label: '聯絡' },
 ];
 ---
 
@@ -20,7 +21,7 @@ const nav = [
       {
         nav.map((item) => (
           <li>
-            <a href={item.href} class="tap text-soft hover:text-fg">
+            <a href={item.href} class="tap -mx-2 px-2 text-soft hover:text-fg">
               {item.label}
             </a>
           </li>

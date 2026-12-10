@@ -1,5 +1,5 @@
 ---
-// 其他作品：緊接在主打作品下方的卡片格線，不另起大標題。
+// 其他作品：主打以外、近期的作品卡片格線。首頁順序是主打 → AI 開發方式 → 其他作品，所以自己要有標題。
 // 用 auto-fill 而不是 auto-fit：只剩一兩件時卡片維持原寬，不會被拉成整排的大卡。
 import type { Work } from '../../lib/works';
 import WorkCard from './WorkCard.astro';
@@ -13,7 +13,10 @@ const { works } = Astro.props;
 
 {
   works.length > 0 && (
-    <section aria-label="其他作品" class="pb-12">
+    <section aria-labelledby="other-works-heading" class="flex flex-col gap-6 py-12">
+      <h2 id="other-works-heading" class="text-section font-bold">
+        其他作品
+      </h2>
       <ul class="grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-5">
         {works.map((work) => (
           <li class="min-w-0">

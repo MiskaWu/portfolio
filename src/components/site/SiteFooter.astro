@@ -1,5 +1,7 @@
 ---
-// 頁尾＝brief 第 3 節的「聯絡」區：Email、GitHub、履歷 PDF（檔案還沒放就不顯示）。階段 0 凍結。
+// 頁尾＝brief 第 3 節的「聯絡」區：Email、GitHub、履歷 PDF（檔案還沒放就不顯示）。
+// 看完經歷之後的下一步就是聯絡，所以這裡是整頁收尾的主要動作：寫信按鈕放右下（手機在最下方），信箱直接寫在按鈕上，
+// 沒設郵件程式的人也看得到、抄得走。頁首的「聯絡」跳到這裡（id="contact"）。
 import { getProfile } from '../../lib/profile';
 
 const p = await getProfile();
@@ -8,19 +10,26 @@ const p = await getProfile();
 <footer
   id="contact"
   aria-labelledby="contact-heading"
-  class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8 pb-12 text-small text-muted"
+  class="mt-6 flex scroll-mt-6 flex-col gap-6 border-t border-line pt-10 pb-12 md:flex-row md:items-end md:justify-between"
 >
-  <h2 id="contact-heading" class="sr-only">聯絡</h2>
-  <ul class="flex flex-wrap gap-x-6">
-    <li><a href={`mailto:${p.email}`} class="tap">{p.email}</a></li>
-    <li><a href={p.github} class="tap">GitHub</a></li>
-    {
-      p.resume && (
-        <li>
-          <a href={p.resume} class="tap">履歷 PDF</a>
-        </li>
-      )
-    }
-  </ul>
-  <p>{p.location}</p>
+  <div class="flex flex-col gap-1">
+    <h2 id="contact-heading" class="text-card font-bold">聯絡</h2>
+    <p class="text-small text-muted">{p.name} {p.nameEn}・{p.location}</p>
+    <ul class="flex flex-wrap gap-x-6 text-small">
+      <li><a href={p.github} rel="noopener" class="tap">GitHub <span aria-hidden="true">↗</span></a></li>
+      {
+        p.resume && (
+          <li>
+            <a href={p.resume} class="tap">履歷 PDF</a>
+          </li>
+        )
+      }
+    </ul>
+  </div>
+  <a
+    href={`mailto:${p.email}`}
+    class="tap self-start rounded-btn bg-accent px-5.5 font-bold text-bg wrap-anywhere hover:bg-accent-hover hover:text-bg md:self-auto"
+  >
+    寫信給我：{p.email}
+  </a>
 </footer>

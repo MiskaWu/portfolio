@@ -1,7 +1,7 @@
 ---
-// 技能：只列「至少一個作品的 tags 含完全相同字串」的技能，後面列出用到它的作品連結。
-// 整組都沒配到就不畫那組，全部沒配到就不畫整區。不畫百分比條。
-// 作品連結排成一大串，點擊範圍用 24px（WCAG 2.5.8 的下限），不用單獨連結的 44px，免得整區再拉長一倍。
+// 技能：只列「至少一個作品的 tags 含完全相同字串」的技能。整組都沒配到就不畫那組，全部沒配到就不畫整區。不畫百分比條。
+// 每組一行，技能是一顆一顆的連結，連到用到它的第一個作品（依 order，主打在前）。
+// 原本每個技能後面列出所有用到它的作品，手機上整區約 2,200px、十幾列都連到同一個作品，所以收成這樣。
 import type { SkillGroup } from '../../lib/profile';
 import { workUrl, type Work } from '../../lib/works';
 
@@ -15,9 +15,10 @@ const { skills, works } = Astro.props;
 const groups = skills
   .map((g) => ({
     name: g.group,
-    items: g.items
-      .map((skill) => ({ skill, works: works.filter((w) => w.data.tags.includes(skill)) }))
-      .filter((item) => item.works.length > 0),
+    items: g.items.flatMap((skill) => {
+      const work = works.find((w) => w.data.tags.includes(skill));
+      return work ? [{ skill, work }] : [];
+    }),
   }))
   .filter((g) => g.items.length > 0);
 ---
@@ -29,37 +30,30 @@ const groups = skills
         <h2 id="skills-heading" class="text-section font-bold">
           技能
         </h2>
-        <p class="text-body text-muted">只列作品裡用得到的技能，後面是用到它的作品。</p>
+        <p class="text-body text-muted">只列作品裡用得到的技能，點技能看用到它的作品。</p>
       </div>
-      <div class="grid gap-x-12 gap-y-8 md:grid-cols-2">
+      <dl class="border-t border-line">
         {groups.map((g) => (
-          <div class="min-w-0">
-            <h3 class="border-b border-line pb-2 text-small font-medium text-muted">{g.name}</h3>
-            <ul class="flex flex-col gap-2.5 pt-3">
-              {g.items.map(({ skill, works: used }) => (
-                <li class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                  <span class="w-32 shrink-0 font-medium text-fg">{skill}</span>
-                  <ul
-                    class="flex min-w-0 flex-1 flex-wrap gap-x-3 gap-y-1 text-small wrap-break-word"
-                    aria-label={`用到 ${skill} 的作品`}
-                  >
-                    {used.map((w) => (
-                      <li>
-                        <a
-                          href={workUrl(w)}
-                          class="inline-flex min-h-6 items-center break-keep text-soft underline decoration-line-strong underline-offset-4 wrap-anywhere hover:text-accent hover:decoration-accent"
-                        >
-                          {w.data.title}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ul>
+          <div class="grid gap-x-6 gap-y-2 border-b border-line py-4 md:grid-cols-[120px_minmax(0,1fr)]">
+            <dt class="text-small font-medium text-muted md:pt-1.5">{g.name}</dt>
+            <dd class="min-w-0">
+              <ul class="flex flex-wrap gap-2">
+                {g.items.map(({ skill, work }) => (
+                  <li>
+                    <a
+                      href={workUrl(work)}
+                      class="inline-flex min-h-8 items-center rounded-btn border border-line-strong px-3 text-small text-fg wrap-anywhere hover:border-accent hover:text-accent"
+                    >
+                      {skill}
+                      <span class="sr-only">，看作品：{work.data.title}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </dd>
           </div>
         ))}
-      </div>
+      </dl>
     </section>
   )
 }

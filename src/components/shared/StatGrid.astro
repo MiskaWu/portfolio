@@ -13,7 +13,7 @@ interface Props {
 
 const { stats, label } = Astro.props;
 
-// 有 work 的格子整格連到那個作品；slug 打錯（作品檔不存在）時建置失敗，不默默拿掉連結。
+// 有 work 的格子整格連到那個作品，格子底部寫出要去的作品名與箭頭（看得出能點）；slug 打錯（作品檔不存在）時建置失敗，不默默拿掉連結。
 const cells = await Promise.all(
   visibleMetrics(stats).map(async (s) => {
     const work = s.work ? await getEntry('works', s.work) : undefined;
@@ -49,7 +49,7 @@ const columns = `repeat(auto-fit, minmax(max(min(${MIN_CELL}px, 100%), ${minTrac
               href={c.href}
               class:list={[
                 'block h-full p-5.5 text-fg',
-                c.href && 'transition-colors hover:bg-raised hover:text-fg focus-visible:-outline-offset-2',
+                c.href && 'group transition-colors hover:bg-raised hover:text-fg focus-visible:-outline-offset-2',
               ]}
             >
               {/* 數字和單位、說明和附註之間不能有換行，否則會多出一個空白 */}
@@ -59,7 +59,11 @@ const columns = `repeat(auto-fit, minmax(max(min(${MIN_CELL}px, 100%), ${minTrac
               <span class="block pt-1 text-small text-muted">
                 {c.label}{c.note && <span class="text-label">（{c.note}）</span>}
               </span>
-              {c.workTitle && <span class="sr-only">，看作品：{c.workTitle}</span>}
+              {c.workTitle && (
+                <span class="block pt-2 text-label text-muted group-hover:text-accent">
+                  <span class="sr-only">，</span>看作品：{c.workTitle} <span aria-hidden="true">→</span>
+                </span>
+              )}
             </Cell>
           </li>
         );

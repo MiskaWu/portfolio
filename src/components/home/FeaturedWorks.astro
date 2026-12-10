@@ -1,5 +1,6 @@
 ---
-// 主打作品：featured 的作品各一張大卡。其他作品（OtherWorks）緊接在下方，所以這裡下方只留 24px。
+// 主打作品：featured 的作品各一張大卡。
+// 卡與卡之間留 64px：封面是整片截圖（SinShot 還是淺色），間距太小會被看成同一張卡的上下半。
 import type { Work } from '../../lib/works';
 import FeatureCard from './FeatureCard.astro';
 
@@ -12,13 +13,15 @@ const { works } = Astro.props;
 
 {
   works.length > 0 && (
-    <section id="works" aria-labelledby="works-heading" class="flex flex-col gap-6 pt-12 pb-6">
+    <section id="works" aria-labelledby="works-heading" class="flex scroll-mt-6 flex-col gap-6 pt-12 pb-12">
       <h2 id="works-heading" class="text-section font-bold">
         主打作品
       </h2>
-      {works.map((work) => (
-        <FeatureCard work={work} />
-      ))}
+      <div class="flex flex-col gap-16">
+        {works.map((work) => (
+          <FeatureCard work={work} />
+        ))}
+      </div>
     </section>
   )
 }

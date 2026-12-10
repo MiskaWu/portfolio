@@ -62,9 +62,9 @@ export async function getFeaturedWorks(): Promise<Work[]> {
   return (await getWorks()).filter((w) => w.data.kind === 'current' && w.data.featured);
 }
 
-/** 首頁「其他作品」：近期作品但不是主打。 */
+/** 首頁「其他作品」：近期作品，不是主打，也不是 AI 區的例證（aiShowcase 已經在 AI 區放了短片，不再出一張小卡）。 */
 export async function getOtherWorks(): Promise<Work[]> {
-  return (await getWorks()).filter((w) => w.data.kind === 'current' && !w.data.featured);
+  return (await getWorks()).filter((w) => w.data.kind === 'current' && !w.data.featured && !w.data.aiShowcase);
 }
 
 /** 首頁「經歷」時間軸：舊作，依 order（請讓新的排前面）。 */

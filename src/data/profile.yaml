@@ -30,14 +30,8 @@
       note: 數字是上限
       work: realtime-arcade
 
+  # 13.2h 與 36 / 88 已經在首屏（heroStats）：AI 區排在主打作品正下方，再列一次就是同一屏內重複，所以不放。
   aiStats:
-    - value: 13.2h # 5.1
-      label: 規格到第一個可玩版本：搶記憶體（百家樂 34.9h、老虎機 36.6h）
-      work: realtime-arcade
-    - value: 36 / 88 # 5.1
-      label: PR 被 CI 或審查擋下，合併 63 個
-      note: CI 失敗含環境造成的，數字是上限
-      work: realtime-arcade
     - value: 25 / 44 # 5.1
       label: 審查輪不通過
       note: 人工貼的結論，數字是下限

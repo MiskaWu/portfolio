@@ -59,6 +59,7 @@ links:
   repo: https://github.com/MiskaWu/realtime-arcade
 cover: /media/realtime-arcade-cover.jpg
 coverAlt: realtime-arcade 正式站的大廳：上方是搶記憶體的主視覺，下方列出搶記憶體、百家樂、霓虹果園（老虎機）三款。
+detailLabel: 架構、同步與壓測
 heroNote: 三款都是試營運：已開放，正式營運前可能調整，還有門檻在補。
 # 七個主張（C1–C7）。status：complete＝證據齊，partial＝部分；講的是證據完整度，不是上線狀態。
 claims:

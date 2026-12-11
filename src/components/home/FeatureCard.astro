@@ -24,7 +24,10 @@ const clip = existingAsset(d.clip);
 const cover = existingAsset(d.cover);
 const shot = `${d.title} 畫面`;
 const metrics = visibleMetrics(d.metrics).slice(0, MAX_METRICS);
-const links = [...outLinks(work), { href: url, text: '詳細', external: false }];
+// 作品頁是證據最多的地方：排第二、畫成外框按鈕，字說出裡面有什麼，不再是一個灰色的「詳細」。
+const out = outLinks(work);
+const detail = { href: url, text: d.detailLabel ?? '技術細節', external: false };
+const links = out.length > 0 ? [out[0], detail, ...out.slice(1)] : [detail];
 const primary = links[0];
 ---
 
@@ -71,7 +74,9 @@ const primary = links[0];
               class:list={[
                 i === 0
                   ? 'tap rounded-btn bg-accent px-5.5 font-bold text-bg hover:bg-accent-hover hover:text-bg'
-                  : 'tap text-soft hover:text-accent',
+                  : l === detail
+                    ? 'tap rounded-btn border border-line-strong px-5.5 font-bold text-fg hover:border-accent hover:text-accent'
+                    : 'tap text-soft hover:text-accent',
               ]}
             >
               {l.text}<span class="sr-only">：{d.title}</span> <span aria-hidden="true">{l.external ? '↗' : '→'}</span>

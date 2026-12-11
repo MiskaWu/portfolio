@@ -17,7 +17,7 @@
 
   heroStats:
     - value: ≈50ms # 5.6 動物聯萌
-      label: 線上手遊 P95（原 200–300ms），機器 3–4 台減到 1–2 台
+      label: 線上手遊 P95（原 200–300ms），機器約 3–4 台減到約 1–2 台
       work: dongwu-lianmeng
     - value: 3–8× # career experience.md 磐石傳賞（現職）
       label: 現職 ECS 狀態差量同步，傳輸量小 3–8 倍，不隨屬性數放大

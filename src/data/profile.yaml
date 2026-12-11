@@ -17,11 +17,11 @@
 
   heroStats:
     - value: ≈50ms # 5.6 動物聯萌
-      label: 線上手遊 P95（原 200–300ms），機器 3–4 台減到 1–2 台
+      label: 線上手遊 P95（原 200–300ms），機器約 3–4 台減到約 1–2 台
       work: dongwu-lianmeng
-    - value: −70% # 5.6 摩鉅科技
-      label: 4 個 EKS 叢集併成 1 個，雲端成本約省 70%
-      work: moju
+    - value: 3–8× # career experience.md 磐石傳賞（現職）
+      label: 現職 ECS 狀態差量同步，傳輸量小 3–8 倍，不隨屬性數放大
+      work: panshi
     - value: 13.2h # 5.1 AI 流程數字；brief 要保留作者的說明，所以首屏也寫「時間差，不是工時」
       label: 即時多人遊戲：規格到第一個可玩版本
       note: 時間差，不是工時

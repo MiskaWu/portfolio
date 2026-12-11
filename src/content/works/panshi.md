@@ -9,6 +9,9 @@ company: 磐石傳賞
 role: 後端、開發平台與 AI agent 流程
 summary: 以 Claude Code 帶多 agent，公司因此替整個程式團隊買了 Claude 席位；一人建起自架開發平台。
 tags:
+  - Go
+  - Protobuf
+  - 狀態同步
   - Claude Code
   - 多 agent 並行
   - Kubernetes
@@ -24,8 +27,11 @@ tags:
   - Tempo
   - NATS
   - 變異測試
-jobFit: [1, 2, 3]
+jobFit: [1, 2, 3, 5]
 metrics:
+  - label: ECS 狀態差量同步省下的傳輸量
+    value: 3–8 倍
+    note: 不隨屬性數放大
   - label: 7 個 repo 的 agent 指引
     value: 12.6k → 5.2k tokens
   - label: 實際在跑的端到端測試（共 47 支）
@@ -39,6 +45,11 @@ metrics:
 ---
 
 現職。
+
+## 遊戲後端
+
+- Protobuf 契約經過 8 輪 review。
+- ECS 狀態差量同步：傳輸量小 3–8 倍，且不隨屬性數放大。
 
 ## AI 開發流程
 

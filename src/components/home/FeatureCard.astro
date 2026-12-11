@@ -23,7 +23,7 @@ const url = workUrl(work);
 const clip = existingAsset(d.clip);
 const cover = existingAsset(d.cover);
 const shot = `${d.title} 畫面`;
-const metrics = visibleMetrics(d.metrics).slice(0, MAX_METRICS);
+const metrics = visibleMetrics(d.metrics).slice(0, Math.min(d.cardMetrics ?? MAX_METRICS, MAX_METRICS));
 // 作品頁是證據最多的地方：排第二、畫成外框按鈕，字說出裡面有什麼，不再是一個灰色的「詳細」。
 const out = outLinks(work);
 const detail = { href: url, text: d.detailLabel ?? '技術細節', external: false };

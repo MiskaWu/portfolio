@@ -89,6 +89,8 @@ const works = defineCollection({
       heroNote: z.string().optional(),
       /** 主打大卡上「作品頁」按鈕的字，說出點進去看得到什麼；沒填用「技術細節」。 */
       detailLabel: z.string().optional(),
+      /** 主打大卡上最多放幾個數字；0＝不放（數字已在首頁別處出現時用）。沒填用卡片預設。 */
+      cardMetrics: z.number().int().min(0).optional(),
       /** 主張卡，依序畫；頁首會多一顆「看 N 個主張的證據」。 */
       claims: z.array(claim).default([]),
       /** 給工程審查者的「試著弄斷它」步驟；頁首會多一顆「試著弄斷它」。 */

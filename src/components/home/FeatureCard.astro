@@ -64,7 +64,7 @@ const primary = links[0];
       <a href={url} class="text-fg hover:text-accent">{d.title}</a>
     </h3>
     <p class="text-body leading-[1.7] text-muted">{d.summary}</p>
-    <ul class="flex flex-wrap items-center gap-x-5 gap-y-2 text-body">
+    <ul class="flex flex-wrap items-center gap-3 text-body">
       {
         links.map((l, i) => (
           <li>
@@ -76,7 +76,7 @@ const primary = links[0];
                   ? 'tap rounded-btn bg-accent px-5.5 font-bold text-bg hover:bg-accent-hover hover:text-bg'
                   : l === detail
                     ? 'tap rounded-btn border border-accent bg-accent-tint px-5.5 font-bold text-accent hover:bg-accent hover:text-bg'
-                    : 'tap text-soft hover:text-accent',
+                    : 'tap rounded-btn border border-line-strong px-5.5 text-fg hover:border-muted hover:text-fg',
               ]}
             >
               {l.text}<span class="sr-only">：{d.title}</span> <span aria-hidden="true">{l.external ? '↗' : '→'}</span>

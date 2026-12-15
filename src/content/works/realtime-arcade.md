@@ -38,17 +38,17 @@ metrics:
   - label: 規格第一次提交到可玩版本：搶記憶體
     value: 13.2 小時
     note: 百家樂 34.9、老虎機 36.6 小時；是時間差，不是工時
-  - label: PR 被 CI 或審查擋下（合併 106 個）
-    value: 50 / 139
-    note: 上限：CI 紅 38 個（17 個當時 main 本身也紅）、審查不通過 15 個
+  - label: PR 被 CI 或審查擋下（合併 182 個）
+    value: 80 / 241
+    note: 上限：CI 紅 68 個（27 個當時 main 本身也紅）、審查不通過 15 個
   # PR、審查輪、教訓與裁決的數字都照 realtime-arcade README 的數字表（brief 5.1「照 README」），
-  # 同一次現查：台北 2026-12-11 02:42（README PR #168）。之後還會增加，要更新就先更新 README 的表，這裡跟著改。
+  # 同一次現查：台北 2026-12-16 01:34（README PR #286）。之後還會增加，要更新就先更新 README 的表，這裡跟著改。
   - label: 教訓紀錄，盡量補成自動檢查
-    value: 81 筆
-    note: 截至 2026/12/11，README 數字表
+    value: 115 筆
+    note: 截至 2026/12/16，README 數字表
   - label: 裁決紀錄：選項、理由、怎麼復原
-    value: 31 筆
-    note: 截至 2026/12/11，README 數字表
+    value: 45 筆
+    note: 截至 2026/12/16，README 數字表
   # 效能：壓測完成後填入，只放雲端實機的數字。值是 TBD 時畫面不顯示。
   - label: 單機同時連線數
     value: TBD
@@ -69,7 +69,7 @@ heroNote: 三款都是試營運：已開放，正式營運前可能調整，還�
 claims:
   - id: C1
     title: 做得出博弈玩法的產品，不只一款
-    evidence: 三種玩法都在正式站以試營運上線：搶記憶體（四人同房、捕魚機式即時射擊）、百家樂（共用牌桌）、霓虹果園（老虎機）。
+    evidence: 三種玩法都在正式站以試營運上線：搶記憶體（四人同房、捕魚機式即時射擊）、百家樂（共用牌桌）、霓虹果園（老虎機）。老虎機共用一個引擎、每款一份款式資料：第三款「霓虹晶洞」（鎖定重轉）只開在預備環境；第四款的連消機制在審查中。
     links:
       - label: 搶記憶體
         href: https://arcade.miskawu.com/memory-rush/
@@ -78,17 +78,19 @@ claims:
       - label: 霓虹果園
         href: https://arcade.miskawu.com/slots/
     status: complete
-    missing: 每款還有 7～8 項門檻在補，所以標試營運。
+    missing: 每款還有 3～7 項門檻在補，所以標試營運。
   - id: C2
     title: 狀態同步做得對，玩家可自己驗
-    evidence: 打完一局搶記憶體，按「我要驗牌」，瀏覽器用公開種子自己重算每一筆。百家樂數學複核通過；演練時 bot 與伺服器逐筆對帳。
+    evidence: 打完一局搶記憶體，按「我要驗牌」，瀏覽器用公開種子自己重算每一筆。只結算一次有測試：搶記憶體在重複、亂序、重送下，百家樂在兩個分頁與斷線重送下；百家樂另有四種網路條件與各個斷線時機的瀏覽器測試。百家樂與老虎機第二、第三款的數學複核通過；演練時 bot 與伺服器逐筆對帳。
     links:
       - label: 去驗牌
         href: https://arcade.miskawu.com/memory-rush/
       - label: 百家樂數學複核
         href: https://github.com/MiskaWu/realtime-arcade/tree/main/games/baccarat/docs/math-review
+      - label: 老虎機數學複核
+        href: https://github.com/MiskaWu/realtime-arcade/tree/main/games/slots/docs/math-review
     status: partial
-    missing: 各款接上弱網路測試、重複結算的證明、老虎機與搶記憶體的數學複核。
+    missing: 搶記憶體的數學複核、正式站那款老虎機的重新複核、這兩款的弱網路測試。已合併、還沒上正式站：百家樂的驗算面板，老虎機的紀錄頁、驗算面板，以及重新整理後會記得還沒結算的局（狀態層有測試，瀏覽器測試待建）。
   - id: C3
     title: 新遊戲做得快，而且可以量產
     evidence: 規格到可玩：搶記憶體 13.2、百家樂 34.9、老虎機 36.6 小時。老虎機第二款共用引擎，只多一個判獎機制和一份款式資料；開新遊戲有腳手架。
@@ -101,7 +103,7 @@ claims:
     missing: 「多做一款要多少成本」整理成一頁。
   - id: C4
     title: 營運與風控後台
-    evidence: 營運後台：三款並排看押注、派彩、RTP 與容許範圍。GM 後台：四種角色 × 九個動作的權限表、雙人核准、雜湊串起的稽核。兩個後台都已上正式站，目前是示範資料：營運後台的數字由演練 bot 產生、不是實際營運數字，GM 是免登入的唯讀頁。
+    evidence: 營運後台：三款並排看押注、派彩、RTP 與容許範圍。GM 後台：四種角色 × 九個動作的權限表、雙人核准、雜湊串起的稽核；後台呼叫遊戲走專案自己的內部連線，用自己的 CA 驗身分。正式站的兩個後台是示範資料：營運後台的數字由演練 bot 產生、不是實際營運數字，GM 是免登入的唯讀頁。預備環境已接上百家樂：GM 有正式帳號登入、查玩家、雙人核准的積分調整與稽核，調整直接記進百家樂的帳；營運後台接上百家樂的真實統計。
     links:
       - label: 營運後台（示範資料）
         href: https://arcade.miskawu.com/backoffice/
@@ -110,10 +112,10 @@ claims:
       - label: GM 權限表
         href: https://github.com/MiskaWu/realtime-arcade/blob/main/platform/gm/README.md
     status: partial
-    missing: 營運後台接真實數字、GM 在正式站寫入、上線後優化。
+    missing: 百家樂的真實統計與 GM 寫入是預備環境已有、等發布；老虎機與搶記憶體還沒接上；上線後優化。
   - id: C5
     title: 上線與發布流程
-    evidence: 主線每次更新自動部署預備站並跑冒煙測試；正式站每次發布都要我在 GitHub 按「核准部署」，2026/12/11 用它上了 v1.0.0 與 v1.0.1（第一次缺三個秘密參數失敗，補上後重跑）。部署走短效身分（OIDC），沒有長期金鑰。
+    evidence: 主線每次更新自動部署預備環境並跑冒煙測試；正式站每次發布都要我在 GitHub 按「核准部署」，2026/12/11 用它上了 v1.0.0 與 v1.0.1（第一次缺三個秘密參數失敗，補上後重跑）。部署走短效身分（OIDC），沒有長期金鑰。三款都有每個來源的連線上限與登入限流；部署單元的秘密參數改成允許清單。
     links:
       - label: 上架流程
         href: https://github.com/MiskaWu/realtime-arcade/blob/main/.github/workflows/release.yml
@@ -132,12 +134,14 @@ claims:
     status: complete
   - id: C7
     title: 能把做法帶進團隊
-    evidence: 全 repo 一份憲法加每款規章；機器擋的品質門檻；合併由獨立審查代理與 CI 把關，上架由我試玩核准。
+    evidence: 全 repo 一份憲法加每款規章；機器擋的品質門檻；合併由獨立審查代理與 CI 把關，上架由我試玩核准。審查每張 PR 一份、一輪，必須修只限不能玩、積分或機率會錯、資安三類，其他意見只當建議。
     links:
       - label: 憲法
         href: https://github.com/MiskaWu/realtime-arcade/blob/main/CONSTITUTION.md
       - label: AI 開發流程
         href: https://github.com/MiskaWu/realtime-arcade/blob/main/docs/ai-workflow.md
+      - label: 審查規則
+        href: https://github.com/MiskaWu/realtime-arcade/blob/main/docs/decisions/2026-12-11-Z-01.md
     status: partial
     missing: 觀點文已有草稿，還要我改寫。
 breakIt:
@@ -157,7 +161,7 @@ breakIt:
       href: https://github.com/MiskaWu/realtime-arcade/blob/main/docs/results/gate-stats.json
 limitations:
   - 斷線重連只重試約 5 秒，重新整理會丟座位。
-  - 百家樂與老虎機的帳放在伺服器記憶體，伺服器重啟就清空：正式站每次發布新版本、預備站每次部署、主機重開都會；只有搶記憶體用 PostgreSQL。
+  - 百家樂與老虎機的帳放在伺服器記憶體，伺服器重啟就清空：正式站每次發布新版本、預備環境每次部署、主機重開都會；只有搶記憶體用 PostgreSQL。
   - AI 代理用我的 GitHub 身分：審查與上架核准是流程規則，不是技術隔離。
 notice:
   title: 純積分、非真錢

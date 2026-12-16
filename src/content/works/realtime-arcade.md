@@ -151,11 +151,11 @@ breakIt:
       text: 打一局，局終按「我要驗牌」，看瀏覽器用公開種子重算的結果是否全部吻合。
       href: https://arcade.miskawu.com/memory-rush/
     - title: 百家樂
-      text: 同一桌多開幾個分頁下注，看牌面與結算是否一致；發牌途中重新整理，看那一局有沒有消失。
+      text: 同一桌多開幾個分頁下注，看牌面與結算是否一致；發牌途中重新整理，看那一局有沒有消失；從「紀錄」打開一局的驗算面板，看重算的牌與派彩是否吻合。
       href: https://arcade.miskawu.com/baccarat/
     - title: 老虎機
-      text: 轉幾局後重新整理，看餘額對不對得上；連點轉動，看同一局有沒有結算兩次。
-      href: https://arcade.miskawu.com/slots/
+      text: 從大廳挑五款之一，轉幾局後重新整理，看餘額對不對得上；連點轉動，看同一局有沒有結算兩次；晶洞、冰川、蜂巢的追加流程播到一半時重新整理；從紀錄頁打開一局的驗算面板，看重算的盤面與贏分是否吻合。
+      href: https://arcade.miskawu.com/
     - title: 找證據
       text: 被擋下的 PR 與審查結論逐筆列在結果檔。
       href: https://github.com/MiskaWu/realtime-arcade/blob/main/docs/results/gate-stats.json

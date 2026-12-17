@@ -78,10 +78,10 @@ claims:
       - label: 老虎機五款（大廳）
         href: https://arcade.miskawu.com/
     status: complete
-    missing: 每款還有 3～7 項門檻在補，所以標試營運。
+    missing: 每款還有 3～5 項門檻在補，所以標試營運。
   - id: C2
     title: 狀態同步做得對，玩家可自己驗
-    evidence: 打完一局搶記憶體，按「我要驗牌」，瀏覽器用公開種子自己重算每一筆；百家樂與老虎機也有驗算面板，從紀錄打開一局就能重算。只結算一次有測試：搶記憶體在重複、亂序、重送下，百家樂在兩個分頁與斷線重送下；百家樂另有四種網路條件與各個斷線時機的瀏覽器測試。百家樂與老虎機第二到第五款的數學複核通過；演練時 bot 與伺服器逐筆對帳。
+    evidence: 打完一局搶記憶體，按「我要驗牌」，瀏覽器用公開種子自己重算每一筆；百家樂與老虎機也有驗算面板，從紀錄打開一局就能重算，老虎機還能自己填玩家種子。只結算一次有測試：搶記憶體在重複、亂序、重送下，百家樂在兩個分頁與斷線重送下；百家樂另有四種網路條件與各個斷線時機的瀏覽器測試。百家樂與老虎機第二到第五款的數學複核通過；演練時 bot 與伺服器逐筆對帳。
     links:
       - label: 去驗牌
         href: https://arcade.miskawu.com/memory-rush/
@@ -112,15 +112,17 @@ claims:
       - label: GM 權限表
         href: https://github.com/MiskaWu/realtime-arcade/blob/main/platform/gm/README.md
     status: partial
-    missing: 真實統計、GM 的正式帳號與接上遊戲的帳只在預備環境，正式站照決策只放示範；搶記憶體沒有跨局積分，GM 對它只查局紀錄，預備環境的查詢還沒打開；上線後優化。
+    missing: 真實統計、GM 的正式帳號與接上遊戲的帳只在預備環境，正式站照決策只放示範；搶記憶體沒有跨局積分，GM 對它只查局紀錄，目前只有 API、還沒有畫面；上線後優化。
   - id: C5
     title: 上線與發布流程
-    evidence: 主線每次更新自動部署預備環境並跑冒煙測試；正式站每次發布都要我在 GitHub 按「核准部署」，已用它上了 v1.0.0、v1.0.1（2026/12/11；第一次缺三個秘密參數失敗，補上後重跑）、v1.1.0（2026/12/16）與 v1.1.1（2026/12/17）。部署走短效身分（OIDC），沒有長期金鑰。三款都有每個來源的連線上限與登入限流；部署單元的秘密參數改成允許清單。
+    evidence: 主線每次更新自動部署預備環境並跑冒煙測試；正式站每次發布都要我在 GitHub 按「核准部署」，2026/12/11 的 v1.0.0 起每一版都走這條（第一次缺三個秘密參數失敗，補上後重跑）。部署走短效身分（OIDC），沒有長期金鑰。三款都有每個來源的連線上限與登入限流；部署單元的秘密參數改成允許清單。
     links:
       - label: 上架流程
         href: https://github.com/MiskaWu/realtime-arcade/blob/main/.github/workflows/release.yml
+      - label: 各版更新紀錄
+        href: https://github.com/MiskaWu/realtime-arcade/blob/main/CHANGELOG.md
     status: partial
-    missing: EKS 只有 Helm 套件，叢集還沒實測；打版本標籤那一步一直被 repo 規則擋下，版本先對到當時的 commit。
+    missing: EKS 只有 Helm 套件，叢集實測先擱置；打版本標籤那一步一直被 repo 規則擋下，版本先對到當時的 commit。
   - id: C6
     title: 誠實、會取捨
     evidence: 驗收條件先訂、每項一檔；每個取捨寫成裁決紀錄；每份教訓盡量補成自動檢查；沒過門檻的遊戲在畫面上直接標「試營運」。
